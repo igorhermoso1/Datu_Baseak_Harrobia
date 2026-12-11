@@ -1,0 +1,185 @@
+/* Harrobia Ikastola — gida guztien identitate komuna.
+   Orri bakoitzaren <style>-aren ondoren kargatzen da: hemengo balioek gainidazten dute. */
+
+:root {
+  /* Logo ofizialetik ateratako koloreak */
+  --navy: #003082;
+  --navy-deep: #001A4D;
+  --sky: #98D8E8;
+  --red: #E8183A;
+  --red-dark: #B3102B;
+
+  --blue: var(--sky);
+  --blue-dark: var(--navy);
+  --blue-pale: #EEF8FB;
+  --ink: #0F1E3D;
+  --stone: #F5FAFC;
+  --line: #D3EBF2;
+  --stone-line: #D3EBF2;
+  --code-bg: var(--navy-deep);
+  --code-ink: #E6F4F9;
+  --hb-h: 68px; /* goiburu finkoaren altuera: aingurak eta aurkibidea honen azpian geratzeko */
+}
+
+html { scroll-behavior: smooth; }
+body { color: var(--ink); background: #fff; }
+h2, h3, [id] { scroll-margin-top: calc(var(--hb-h) + 18px); }
+pre { background: var(--code-bg) !important; color: var(--code-ink); border-left-color: var(--red) !important; }
+th { background: var(--navy) !important; }
+a { color: var(--navy); }
+/* Pausoen zenbakiak: list-item kontagailuak <ol start="N"> errespetatzen du (lehengo kontagailuak 1etik hasten zen beti) */
+main.content ol > li::before { content: counter(list-item) !important; }
+::selection { background: var(--sky); color: var(--navy-deep); }
+
+/* Atal-izenburuetako ikurra: Harrobiako kubo gorria */
+h2::before {
+  width: 22px !important; height: 22px !important;
+  background: url(irudiak/kuboa.png) center / contain no-repeat !important;
+  transform: none !important;
+  margin-right: 10px !important;
+  vertical-align: -3px !important;
+}
+
+/* ---------- Goiburua ---------- */
+header.hb-bar {
+  position: sticky; top: 0; z-index: 100;
+  height: var(--hb-h);
+  display: flex; align-items: center; gap: 28px;
+  padding: 0 28px;
+  background: #fff;
+  border-bottom: 4px solid var(--red);
+  box-shadow: 0 2px 14px rgba(0, 48, 130, .10);
+}
+header.hb-bar::after { /* azpiko marra urdin argia, logoaren olatuaren oihartzuna */
+  content: ""; position: absolute; left: 0; right: 0; bottom: -8px; height: 4px; background: var(--sky);
+}
+.hb-logo { display: flex; align-items: center; flex-shrink: 0; height: 100%; }
+.hb-logo img { height: 52px; width: auto; display: block; }
+
+header.hb-bar nav.hb-nav {
+  position: static; height: auto; overflow-x: auto; padding: 0; margin: 0 0 0 auto;
+  background: none; border: 0;
+  display: flex; gap: 4px; align-items: center;
+  scrollbar-width: none;
+}
+header.hb-bar nav.hb-nav a {
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 15px;
+  text-transform: uppercase; letter-spacing: .04em; white-space: nowrap;
+  color: var(--navy); text-decoration: none;
+  padding: 8px 12px; border-radius: 3px; display: block;
+  transition: background .15s, color .15s;
+}
+header.hb-bar nav.hb-nav a:hover { background: var(--blue-pale); color: var(--red); }
+header.hb-bar nav.hb-nav a[aria-current="page"] { background: var(--navy); color: #fff; }
+
+/* ---------- Sarrera (hero) ---------- */
+.hero {
+  max-width: 1180px; margin: 0 auto;
+  padding: 56px 40px 44px;
+  background: linear-gradient(180deg, var(--stone) 0%, #fff 100%);
+}
+.hero .eyebrow {
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .14em; font-size: 13px; color: var(--red);
+  display: flex; align-items: center; gap: 10px; margin-bottom: 16px;
+}
+.hero .eyebrow::before { content: ""; width: 22px; height: 3px; background: var(--red); display: inline-block; }
+.hero h1 {
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 44px; line-height: 1.05;
+  margin: 0 0 18px; color: var(--navy); max-width: 22ch; text-transform: none;
+}
+.hero .lede { font-size: 18px; color: #3A4660; max-width: 64ch; margin: 0 0 14px; }
+.hero .warn { margin-top: 24px; background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--red); padding: 14px 18px; border-radius: 3px; font-size: 15px; }
+.hb-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.hb-tags span {
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .04em; font-size: 13px; padding: 4px 11px; border-radius: 3px;
+  background: var(--blue-pale); color: var(--navy); border: 1px solid var(--line);
+}
+.hb-tags span:first-child { background: var(--red); color: #fff; border-color: var(--red); }
+
+/* ---------- Aurkibidea (alboko zutabea) ---------- */
+.layout { display: grid; grid-template-columns: 270px minmax(0, 1fr); max-width: 1180px; margin: 0 auto; align-items: start; }
+.layout > main { min-width: 0; width: 100%; } /* margin:auto-k bestela edukiaren zabalera hartzen zuen */
+.layout > nav {
+  position: sticky; top: calc(var(--hb-h) + 4px); align-self: start;
+  height: calc(100vh - var(--hb-h) - 4px); overflow-y: auto;
+  padding: 32px 18px 60px 28px; background: var(--stone); border-right: 1px solid var(--line);
+}
+.layout > nav .toc-label, .layout > nav > .lbl {
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .1em; font-size: 12px; color: var(--navy); margin-bottom: 12px;
+  display: block; width: 100%; background: none; border: 0; padding: 0; text-align: left; cursor: default;
+}
+.layout > nav ul { list-style: none; margin: 0; padding-left: 0; }
+.layout > nav ul ul { padding-left: 12px; }
+.layout > nav a {
+  color: #4A5670; text-decoration: none; font-size: 13.5px; line-height: 1.4;
+  display: block; padding: 4px 8px; border-left: 3px solid transparent; transition: color .15s, border-color .15s, background .15s;
+}
+.layout > nav a:hover { color: var(--red); }
+.layout > nav a.is-active { color: var(--navy); border-left-color: var(--red); background: #fff; font-weight: 700; }
+
+/* ---------- Oina ---------- */
+.hb-foot {
+  margin-top: 40px; padding: 30px 24px 36px; text-align: center;
+  background: var(--stone); border-top: 4px solid var(--sky);
+  font-size: 13px; color: #4A5670;
+}
+.hb-foot img { max-width: 100%; height: auto; width: 640px; display: block; margin: 0 auto 14px; }
+.hb-foot strong { color: var(--navy); }
+.hb-foot p { margin: 0; color: inherit; }
+
+/* ---------- Kubo animatua (sprite: 6 zutabe × 3 errenkada) ----------
+   1. errenkada: biraka (idle) · 2. errenkada: gorritik urdinera · 3. errenkada: taupada */
+.hb-kubo {
+  display: inline-block; width: 64px; height: 64px;
+  background: url(irudiak/kuboa-sprite.png) 0 0 / 600% 300% no-repeat;
+}
+.hb-kubo.biraka, .hb-kubo.hasiera { animation: hb-biraka 1.2s steps(6, jump-none) infinite; }
+.hb-kubo.hasiera { animation: hb-kolorea .9s steps(6, jump-none) 1 both, hb-biraka 1.2s steps(6, jump-none) .9s infinite; }
+.hb-kubo:hover, a:hover > .hb-kubo, a:focus-visible > .hb-kubo { animation: hb-taupada .7s steps(6, jump-none) infinite; }
+@keyframes hb-biraka  { from { background-position: 0 0; }      to { background-position: 100% 0; } }
+@keyframes hb-kolorea { from { background-position: 100% 50%; } to { background-position: 0 50%; } } /* urdinetik gorrira */
+@keyframes hb-taupada { from { background-position: 0 100%; }   to { background-position: 100% 100%; } }
+
+/* Gora itzultzeko botoia: kuboa */
+a.top-link {
+  position: fixed; right: 20px; bottom: 20px; z-index: 90;
+  width: 64px; height: 64px; background: none !important; box-shadow: none !important;
+  border-radius: 0; color: transparent; font-size: 0; display: block;
+}
+a.top-link .hb-kubo { width: 64px; height: 64px; }
+a.top-link::after {
+  content: "↑"; position: absolute; left: 50%; top: -6px; transform: translateX(-50%);
+  font: 700 14px/1 'Karla', sans-serif; color: #fff; background: var(--navy);
+  border-radius: 50%; width: 22px; height: 22px; display: grid; place-items: center;
+}
+
+/* ---------- Mugikorra ---------- */
+@media (max-width: 900px) {
+  :root { --hb-h: 60px; }
+  header.hb-bar { gap: 12px; padding: 0 14px; }
+  .hb-logo img { height: 42px; }
+  .hero { padding: 36px 20px 28px; }
+  .hero h1 { font-size: 30px; }
+  .layout { grid-template-columns: minmax(0, 1fr); } /* 1fr hutsak kode-bloke luzeekin zabaltzen zuen orria */
+  main table { display: block; overflow-x: auto; }
+  main :not(pre) > code { overflow-wrap: anywhere; }
+  .layout > nav { display: block !important; position: static; height: auto; padding: 14px 20px; border-right: 0; border-bottom: 1px solid var(--line); }
+  .layout > nav .toc-label, .layout > nav > .lbl { cursor: pointer; margin: 0; }
+  .layout > nav .toc-label::after, .layout > nav > .lbl::after { content: " ▾"; }
+  .layout > nav ul, .layout > nav .toc { display: none; }
+  .layout > nav.open ul, .layout > nav.open .toc { display: block; }
+  .layout > nav.open .toc ul { display: block; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hb-kubo, .hb-kubo:hover, a:hover > .hb-kubo { animation: none !important; }
+}
+
+@media print {
+  header.hb-bar, .layout > nav, a.top-link { display: none !important; }
+  .layout { display: block; }
+}
