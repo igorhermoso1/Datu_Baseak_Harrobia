@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="eu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SQL phpMyAdmin-en — Datu-baseak, taulak eta datuak</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Karla:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#E2001A; --red-dark:#B4000F;
+  --blue:#4FB6E0; --blue-dark:#1D8FBF; --blue-pale:#EAF7FC;
+  --ink:#1C2226; --paper:#FFFFFF; --stone:#F2FAFD; --line:#CDEAF3; --graphite:#55565B;
+  --green:#1E8F5F; --green-pale:#EAF9F1;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Karla',sans-serif;line-height:1.6;font-size:16px}
+header{background:#fff;border-bottom:4px solid var(--red);padding:26px 32px;position:sticky;top:0;z-index:10;box-shadow:0 2px 10px rgba(29,143,191,.08)}
+header h1{font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;font-size:26px;margin:0;letter-spacing:.01em}
+header p{margin:4px 0 0;color:var(--blue-dark);font-size:13.5px;font-weight:500}
+header img.flotante{position: absolute; top:0; right:0;z-index: 999; width: 18%; height: 69%; margin-top: 2%; margin-right: 4%;}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1160px;margin:0 auto;align-items:start}
+nav{position:sticky;top:78px;align-self:start;height:calc(100vh - 78px);overflow-y:auto;padding:32px 18px 60px 28px;background:var(--stone);border-right:1px solid var(--line)}
+nav .lbl{font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:11.5px;color:var(--blue-dark);margin-bottom:12px}
+nav ul{list-style:none;margin:0;padding:0}
+nav li{margin:2px 0}
+nav a{color:var(--graphite);text-decoration:none;font-size:13px;display:block;padding:3px 0}
+nav a:hover{color:var(--red)}
+main{max-width:840px;margin:0 auto;padding:40px 28px 100px}
+h2{font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;font-size:24px;border-bottom:3px solid var(--blue);padding-bottom:10px;margin:56px 0 18px}
+h2:first-child{margin-top:0}
+h2::before{content:"";display:inline-block;width:12px;height:12px;background:var(--red);margin-right:10px;transform:rotate(45deg);vertical-align:middle}
+h3{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:19px;color:var(--blue-dark);border-left:4px solid var(--red);padding-left:12px;margin:32px 0 10px}
+p{margin:0 0 14px;color:#2A2A2C}
+ul,ol{padding-left:22px;margin:0 0 16px}
+li{margin-bottom:6px}
+.card{background:var(--stone);border:1px solid var(--line);border-radius:4px;padding:20px 22px;margin:18px 0}
+.warn{background:#fff;border:2px solid var(--red);border-radius:4px;padding:16px 20px;margin:18px 0}
+.warn strong{color:var(--red-dark)}
+.practice{background:var(--green-pale);border-left:4px solid var(--green);border-radius:4px;padding:16px 20px;margin:22px 0}
+.practice .tag{font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:12px;color:var(--green);display:block;margin-bottom:6px}
+code{font-family:'JetBrains Mono',monospace;background:var(--blue-pale);color:var(--red-dark);padding:2px 6px;border-radius:3px;font-size:.88em}
+pre{background:#14222B;color:#E7F3F8;padding:16px 18px;border-left:4px solid var(--blue);border-radius:4px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:13.5px;margin:14px 0;white-space:pre}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:13.8px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--blue-dark);color:#fff;font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;font-size:12px;letter-spacing:.03em}
+.note{background:var(--blue-pale);border-left:4px solid var(--blue-dark);border-radius:4px;padding:12px 16px;font-size:14.5px;color:#2c3c44;margin:14px 0}
+@media (max-width:880px){.layout{grid-template-columns:1fr}nav{display:none}}
+</style>
+<link rel="icon" type="image/png" href="irudiak/kuboa.png">
+<link rel="stylesheet" href="harrobia.css">
+<script src="harrobia.js" defer></script>
+</head>
+<body>
+
+<header class="hb-bar" id="top">
+  <a class="hb-logo" href="index.html" title="Hasiera"><img src="irudiak/harrobia-logo.jpg" alt="Harrobia Lanbide Heziketako Ikastola Integratua" width="577" height="280"></a>
+  <nav class="hb-nav" aria-label="Gidak">
+    <a href="index.html">Hasiera</a>
+    <a href="Gida_DB1_AS_Harrobia_EU.html">DB1 · Ubuntu</a>
+    <a href="Gida_DB3_AS_Harrobia_EU.html">DB3 · Windows Server</a>
+    <a href="Oinarriak_ER_Eredua.html">E-R eredua</a>
+    <a href="SQL_Gida_DDL_DML.html" aria-current="page">SQL · DDL/DML</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="eyebrow">SQL praktikan</div>
+  <h1>SQL phpMyAdmin-en — datu-baseak, taulak eta datuak</h1>
+  <p class="lede">DDL eta DML MySQL 8-n · CREATE, ALTER, DROP, INSERT, UPDATE, DELETE</p>
+</div>
+
+<div class="layout">
+<nav aria-label="Aurkibidea">
+  <button type="button" class="toc-label">Aurkibidea</button>
+  <ul>
+    <li><a href="#n0">0. Hemen idazten da</a></li>
+    <li><a href="#n1">1. Datu motak</a></li>
+    <li><a href="#n2">2. Datu-baseak</a></li>
+    <li><a href="#n3">3. Taulak sortu</a></li>
+    <li><a href="#n4">4. Murrizketak</a></li>
+    <li><a href="#n5">5. Kanpo-gakoak</a></li>
+    <li><a href="#n6">6. Taulak aldatu</a></li>
+    <li><a href="#n7">7. Taulak ezabatu</a></li>
+    <li><a href="#n8">8. INSERT</a></li>
+    <li><a href="#n9">9. UPDATE</a></li>
+    <li><a href="#n10">10. DELETE</a></li>
+    <li><a href="#n11">11. Azken txuleta</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<h2 id="n0">0. Hemen idazten da</h2>
+<p>Gida honetako komando guztiak phpMyAdmin-en idazten dira, <strong>"SQL"</strong> fitxan (goian, datu-base batean edo taula konkretu batean sartzean). Komandoa idatzi, eta <strong>"Continuar"</strong> (edo "Go", interfazearen hizkuntzaren arabera) sakatzen da. Sententzia bakoitza puntu eta komaz amaitzen da <code>;</code>, eta hainbat aldi berean exekutatu daitezke, bata bestearen azpian itsatsita koadro berean.</p>
+<p class="note">MySQL 8-n gaude. Bertsio honek jarraian datorrenean eragina duen bi gauza: <code>CHECK</code> murrizketak 8.0.16 bertsiotik aurrera bakarrik aplikatzen dira benetan (lehen onartu bai, baina ez zuten ezer egiten), eta kanpo-gakoek taulek <strong>InnoDB</strong> motorra erabiltzea behar dute, phpMyAdmin-en taula berri bat sortzean ezer ukitu gabe lehenetsita datorrena.</p>
+
+<h3>Adibidearen eszenatokia</h3>
+<p>Adibide solteetatik bestera saltatu ez dadin, gida osoak institutu txiki bateko datu-base bera eraikitzen du, atal bakoitzean pieza bat gehituz: lehenik <code>IRAKASLEA</code>, <code>IKASLEA</code> eta <code>MATRIKULA</code>; ondoren <code>IRAKASGAIA</code>, <code>IRAKASLEA</code>-rekin lotuta; eta azkenik <code>DEIALDIA</code>, <code>IKASLEA</code>-rekin lotuta. 4. atalean bakarrik, <code>CHECK</code> azaltzeko, denda batera aldatzen da apur batean (<code>PRODUKTUA</code>, <code>ESKAERA</code>) prezio eta stockekin hobeto ulertzen delako — unean bertan abisatzen da.</p>
+
+<h2 id="n1">1. Datu mota ohikoenak</h2>
+<p>Datu mota ondo aukeratzea ez da xehetasun txiki bat: zenbat leku hartzen duen, zein balio onartzen dituen, eta phpMyAdmin-ek zerbait okerra sartzen uzten dizun ala ez erabakitzen du.</p>
+<table>
+<tr><th>Mota</th><th>Zertarako erabiltzen den</th><th>Oharrak</th></tr>
+<tr><td><code>INT</code></td><td>Zenbaki osoak (IDak, kopuruak, adinak)</td><td>Barrutia ~2.100 milioi arte. Gako nagusi autonumeriko lehenetsitako mota da.</td></tr>
+<tr><td><code>BIGINT</code></td><td>Zenbaki oso oso handiak</td><td><code>INT</code> laburregia gera daitekeenean bakarrik (kontagailu masiboak, kanpoko ID luzeak)</td></tr>
+<tr><td><code>DECIMAL(m,d)</code></td><td>Dirua eta biribiltzeak axola duen edozein zifra</td><td><code>DECIMAL(8,2)</code> = 8 digitu guztira, 2 dezimal. <strong>Ez erabili sekula FLOAT preziotarako</strong>: FLOAT-ek zehazgabe biribiltzen du.</td></tr>
+<tr><td><code>FLOAT</code> / <code>DOUBLE</code></td><td>Zifra zientifikoak, zehaztasun txiki bat garrantzitsua ez denean</td><td>Saihestu diruarentzat</td></tr>
+<tr><td><code>VARCHAR(n)</code></td><td>Luzera aldakorreko testu laburra (izenak, emailak, kodeak)</td><td><code>n</code> karaktere-kopuru maximoa da. Benetan idazten dena bakarrik hartzen du, ez maximo osoa.</td></tr>
+<tr><td><code>CHAR(n)</code></td><td>Luzera finkoko testu laburra</td><td>Baliagarria luzera zehatzeko kodeetarako (NAN, posta-kodea). Beti <code>n</code> karaktere hartzen ditu, hutsuneekin betez.</td></tr>
+<tr><td><code>TEXT</code></td><td>Testu luzea (deskribapenak, iruzkinak)</td><td>Ezin zaio luzera maximorik jarri ezta PK gisa erabili zuzenean</td></tr>
+<tr><td><code>DATE</code></td><td>Data soilik</td><td>Formatua <code>'UUUU-HH-EE'</code></td></tr>
+<tr><td><code>DATETIME</code></td><td>Data eta ordua</td><td>Formatua <code>'UUUU-HH-EE OO:MM:SS'</code></td></tr>
+<tr><td><code>TIMESTAMP</code></td><td>Data eta ordua, kudeaketa automatiko aukerazkoarekin</td><td>Errenkada bat sortu/aldatzean bakarrik autoeguneratu daiteke (baliagarria "azken_aldaketa"-rentzat)</td></tr>
+<tr><td><code>BOOLEAN</code></td><td>Egia/gezurra</td><td>MySQL-n benetan <code>TINYINT(1)</code>-en ezizena da: 0 edo 1 gordetzen du</td></tr>
+<tr><td><code>ENUM('a','b','c')</code></td><td>Balio finko bat aukera-zerrenda itxi baten artean</td><td>Aproposa "hiru aukera hauek bakarrik sar daitezke"-rako. Ikus 4. atala.</td></tr>
+</table>
+<p class="note"><strong>Arau praktikoa:</strong> IDentzat erabili <code>INT</code>, izen/testu laburrentzat <code>VARCHAR(50)</code> edo antzekoa, diruarentzat <code>DECIMAL</code>, datentzat <code>DATE</code> edo <code>DATETIME</code>, eta "aukera finko gutxi hauetako bat"-entzat <code>ENUM</code>.</p>
+<div class="practice"><span class="tag">Praktikatu zeuk</span>Taula begiratu gabe, idatzi paper batean zein mota erabiliko zenukeen: pertsona baten NAN, liburu baten prezioa, matrikula-data, eta eskaera bat ordainduta dagoen ala ez. Gero konparatu taularekin.</div>
+
+<h2 id="n2">2. Datu-baseak sortu eta ezabatu</h2>
+<pre>CREATE DATABASE izena_bd;</pre>
+<p>Jada existitzen bada errorea ekiditeko:</p>
+<pre>CREATE DATABASE IF NOT EXISTS izena_bd;</pre>
+<p>Karaktere-kodeketa zehazteko (gomendagarria, hizkuntza eta ikur guztiak onartzen ditu):</p>
+<pre>CREATE DATABASE izena_bd CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;</pre>
+<p>Erabat ezabatzeko (itzulezina):</p>
+<pre>DROP DATABASE izena_bd;
+DROP DATABASE IF EXISTS izena_bd;</pre>
+<div class="warn"><strong>Kontuz:</strong> <code>DROP DATABASE</code>-k datu-base osoa ezabatzen du, bere taula eta datu guztiekin, desegiteko aukerarik gabe. phpMyAdmin-en, ia inoiz ez da beharrezkoa komando hau eskuz idaztea: normalean datu-baseen zerrendako "Eliminar" botoitik egiten da, gutxienez berrespena eskatzen duena.</div>
+<div class="practice"><span class="tag">Praktikatu zeuk</span>Sortu <code>institutua</code> izeneko datu-base bat <code>utf8mb4</code> kodeketarekin. Hemendik aurrera dena bere barruan egingo da.</div>
+
+<h2 id="n3">3. Taulak sortu</h2>
+<p>Sintaxi orokorra:</p>
+<pre>CREATE TABLE taula_izena (
+  zutabea1 MOTA murrizketak,
+  zutabea2 MOTA murrizketak,
+  ...
+);</pre>
+
+<h3>IRAKASLEA — eszenatokiaren lehen taula</h3>
+<pre>CREATE TABLE IRAKASLEA (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  izena VARCHAR(50) NOT NULL,
+  abizena VARCHAR(50) NOT NULL
+);</pre>
+
+<h3>IKASLEA — antzeko egitura, UNIQUE gehiagorekin</h3>
+<pre>CREATE TABLE IKASLEA (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  izena VARCHAR(50) NOT NULL,
+  abizena VARCHAR(50) NOT NULL,
+  jaiotze_data DATE,
+  email VARCHAR(100) UNIQUE
+);</pre>
+<ul>
+<li><code>AUTO_INCREMENT</code> — balioa bakarrik sortzen da (1, 2, 3...), ez da zehazten txertatzean.</li>
+<li><code>PRIMARY KEY</code> — errenkada bakoitza era bakarrean identifikatzen du. Taula bakoitzeko bat bakarrik egon daiteke (hainbat zutabek osatu badezakete ere, ikus gako konposatua jarraian).</li>
+<li><code>NOT NULL</code> — zutabe horrek beti balio bat izatea behartzen du; hutsik uzten saiatzen bada, MySQL-k <code>INSERT</code>-a baztertzen du.</li>
+<li><code>UNIQUE</code> — ez du balio errepikaturik onartzen zutabe horretan (bi ikaslek ezin dute email bera partekatu), baina <code>NULL</code> bai onartzen du.</li>
+</ul>
+
+<h3>MATRIKULA — gako nagusi konposatua</h3>
+<p>Gako nagusia hainbat zutabek aldi berean osatzen dutenean (ohikoa N:M erlazio bat konpontzen duten tauletan), amaieran deklaratzen da, ez zutabean bertan. Momentuz <code>ikaslea</code> eta <code>irakasgaia</code> <code>INT</code> zutabe soilak dira; benetako kanpo-gako bihurtuko dira 5. atalean, zuzentzeko <code>IRAKASGAIA</code> taula existitzen denean.</p>
+<pre>CREATE TABLE MATRIKULA (
+  ikaslea INT NOT NULL,
+  irakasgaia INT NOT NULL,
+  ikasturtea VARCHAR(9) NOT NULL,
+  nota DECIMAL(4,2),
+  PRIMARY KEY (ikaslea, irakasgaia, ikasturtea)
+);</pre>
+<div class="practice"><span class="tag">Praktikatu zeuk</span>Sortu hiru taula hauek <code>institutua</code> datu-basean. Ondoren, phpMyAdmin-en ezkerraldeko panelean, egiaztatu hirurak agertzen direla eta <code>MATRIKULA</code>-k hiru zutabe gako-ikonoarekin markatuta erakusten dituela, bakarra ez.</div>
+
+<h2 id="n4">4. Murrizketak zer sar daitekeen mugatzeko</h2>
+<p>Bi modu daude zutabe batek onartzen dituen balioak aukera-multzo itxi batera mugatzeko, bakoitzak bere erabilera-kasuarekin.</p>
+
+<h3>A aukera — ENUM (testu-balioen zerrenda itxia)</h3>
+<p>Institutuarekin jarraitzen dugu: matrikula bakoitzak hainbat saiakera izan ditzake (deialdiak). <code>DEIALDIA</code>-k jada bere benetako kanpo-gakoa dauka <code>IKASLEA</code>-ra, taula hori 3. ataletik existitzen baita:</p>
+<pre>CREATE TABLE DEIALDIA (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  ikaslea INT NOT NULL,
+  garaia ENUM('ekaina','iraila','ezohikoa') NOT NULL,
+  FOREIGN KEY (ikaslea) REFERENCES IKASLEA(id)
+);</pre>
+<p>Honekin, <code>garaia</code>-n hiru testu horietako bat zehazki ez den balio bat sartzeko saiakera edozein zuzenean huts egiten du. Aukerarik sinpleena da, eta irakurgarriena taularen egitura begiratzean.</p>
+
+<h3>B aukera — CHECK (baldintza malguagoak, ez testu-zerrendak bakarrik)</h3>
+<p>Denda batera aldatzen dugu adibidea, <code>CHECK</code> zenbakizko barrutiekin hobeto ulertzen baita prezio eta stockekin:</p>
+<pre>CREATE TABLE PRODUKTUA (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  izena VARCHAR(60) NOT NULL,
+  prezioa DECIMAL(8,2) NOT NULL,
+  stock INT NOT NULL,
+  CHECK (prezioa > 0),
+  CHECK (stock >= 0)
+);</pre>
+<p><code>CHECK</code>-ek <code>ENUM</code>-ek adierazi ezin dituen arauak betetzen ditu: zenbakizko barrutiak, zutabeen arteko konparazioak, baldintza konbinatuak. Hainbat aukeratara mugatzeko ere erabil daiteke <code>ENUM</code> gabe:</p>
+<pre>CHECK (neurria IN ('S','M','L','XL'))</pre>
+<div class="warn"><strong>Gogoratu:</strong> <code>CHECK</code> MySQL 8.0.16 bertsiotik aurrera bakarrik aplikatzen da benetan. Praktika guztietan bertsio berriagoan gaudenez, ongi funtzionatzen du, baina garrantzitsua da jakitea instalazio zaharragoetan murrizketa hau isilean baztertuko litzatekeela.</div>
+
+<h3>DEFAULT — inolako baliorik zehazten ez bada erabiltzen den balioa</h3>
+<pre>CREATE TABLE ESKAERA (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  data DATE DEFAULT (CURRENT_DATE),
+  egoera ENUM('zain','bidalita','entregatuta') DEFAULT 'zain'
+);</pre>
+<div class="practice"><span class="tag">Praktikatu zeuk</span>Sortu <code>DEIALDIA</code> zure <code>institutua</code> basean. Ondoren, beste datu-base berri batean (edo berean, ez da arazorik praktikan nahastearekin), sortu <code>PRODUKTUA</code> eta saiatu produktu bat <code>prezioa</code> negatiboarekin txertatzen, <code>CHECK</code>-ek baztertzen duela egiaztatzeko.</div>
+
+<h2 id="n5">5. Kanpo-gakoak (FOREIGN KEY)</h2>
+<p><code>CREATE TABLE</code> berean deklara daitezke, edo gero <code>ALTER TABLE</code>-rekin gehitu. Bi kasuak ikusiko ditugu institutuko falta den piezarekin: <code>IRAKASGAIA</code>.</p>
+
+<h3>CREATE TABLE-ren barruan — IRAKASGAIA-k IRAKASLEA-ra zuzentzen du</h3>
+<pre>CREATE TABLE IRAKASGAIA (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  izena VARCHAR(50) NOT NULL,
+  irakaslea INT,
+  FOREIGN KEY (irakaslea) REFERENCES IRAKASLEA(id)
+);</pre>
+
+<h3>Gero, ALTER TABLE-rekin — MATRIKULA-ren FK-ak osatuz</h3>
+<p><code>MATRIKULA</code> 3. atalean sortu zen, <code>ikaslea</code> eta <code>irakasgaia</code> zutabeak zenbaki oso soil gisa. Orain <code>IRAKASGAIA</code> jada existitzen denez, benetako kanpo-gako bihur daitezke:</p>
+<pre>ALTER TABLE MATRIKULA
+  ADD CONSTRAINT fk_matrikula_ikaslea
+    FOREIGN KEY (ikaslea) REFERENCES IKASLEA(id),
+  ADD CONSTRAINT fk_matrikula_irakasgaia
+    FOREIGN KEY (irakasgaia) REFERENCES IRAKASGAIA(id);</pre>
+<p>Murrizketa bakoitzari izen bat jartzea (<code>fk_matrikula_ikaslea</code>, <code>fk_matrikula_irakasgaia</code>) aukerazkoa da baina oso gomendagarria: egunen batean bat konkretu bat ezabatu behar bada, izen zehatz hori beharko da.</p>
+
+<h3>Zer gertatzen den erregistro "gurasoa" ezabatu edo aldatzean — ON DELETE / ON UPDATE</h3>
+<p>Bi klausula hauek <code>REFERENCES</code>-en atzetik gehitzen dira, kanpo-gakoa definitzen duen <code>CREATE TABLE</code> edo <code>ALTER TABLE</code> berean:</p>
+<pre>FOREIGN KEY (irakaslea) REFERENCES IRAKASLEA(id)
+  ON DELETE SET NULL
+  ON UPDATE CASCADE</pre>
+<table>
+<tr><th>Aukera</th><th>Zer egiten duen</th></tr>
+<tr><td><code>RESTRICT</code> (lehenetsia)</td><td>Gurasoa ezabatzea/aldatzea eragozten du, seme-alaba erlazionaturik badu</td></tr>
+<tr><td><code>CASCADE</code></td><td>Automatikoki ezabatzen/eguneratzen ditu seme-alabak ere</td></tr>
+<tr><td><code>SET NULL</code></td><td>Kanpo-gakoa <code>NULL</code>-ean uzten du seme-alabetan (zutabeak <code>NULL</code> onartu behar du)</td></tr>
+<tr><td><code>NO ACTION</code></td><td><code>RESTRICT</code>-en baliokidea MySQL-n</td></tr>
+</table>
+<p class="note">N:M erlazio bat konpontzen duen taula batean, <code>MATRIKULA</code> bezala, ohikoena bere kanpo-gakoetan <code>ON DELETE CASCADE</code> erabiltzea da: ikasle bat ezabatzen bada, ez du zentzurik existitzen ez den ikasle bati zuzentzen dioten matrikula umezurtzak uztea.</p>
+<div class="practice"><span class="tag">Praktikatu zeuk</span>Sortu <code>IRAKASGAIA</code> eta exekutatu <code>MATRIKULA</code>-ren <code>ALTER TABLE</code>. Egiaztatu <code>MATRIKULA</code>-ren "Estructura" fitxan orain bi kanpo-gako agertzen direla (amaieran edo "Vista relacional"-en agertu ohi da).</div>
+
+<h2 id="n6">6. Sortutako taulak aldatu (ALTER TABLE)</h2>
+<pre>-- Zutabe bat gehitu
+ALTER TABLE IKASLEA ADD telefonoa VARCHAR(15);
+
+-- Zutabe bat posizio zehatz batean gehitu
+ALTER TABLE IKASLEA ADD telefonoa VARCHAR(15) AFTER abizena;
+
+-- Zutabe bat ezabatu
+ALTER TABLE IKASLEA DROP COLUMN telefonoa;
+
+-- Dagoen zutabe baten mota aldatu
+ALTER TABLE IKASLEA MODIFY email VARCHAR(150);
+
+-- Zutabe bat berrizendatu (bide batez mota ere alda daiteke)
+ALTER TABLE IKASLEA CHANGE email posta VARCHAR(150);
+
+-- Taula osoa berrizendatu
+ALTER TABLE IKASLEA RENAME TO IKASLEA_ZAHARRA;
+ALTER TABLE IKASLEA_ZAHARRA RENAME TO IKASLEA; -- egoera zaharrera itzuli
+
+-- Gako nagusia kendu (zutabea AUTO_INCREMENT bada, atributu hori kendu behar zaio aurretik, MySQL-k AUTO_INCREMENT zutabe orok indexatuta egotea eskatzen baitu)
+ALTER TABLE IKASLEA MODIFY id INT;
+ALTER TABLE IKASLEA DROP PRIMARY KEY;
+
+-- Eta egoera zaharrera itzuli
+ALTER TABLE IKASLEA MODIFY id INT AUTO_INCREMENT;
+ALTER TABLE IKASLEA ADD PRIMARY KEY (id);
+
+-- Kanpo-gako bat kendu (murrizketaren izena behar du)
+ALTER TABLE MATRIKULA DROP FOREIGN KEY fk_matrikula_ikaslea;</pre>
+<div class="practice"><span class="tag">Praktikatu zeuk</span>Gehitu <code>telefonoa</code> zutabea <code>IKASLEA</code>-ri, bete gero ikasle baterako <code>UPDATE</code>-rekin (9. atala), eta azkenik ezabatu <code>DROP COLUMN</code>-ekin taula lehen bezala uzteko.</div>
+
+<h2 id="n7">7. Taulak ezabatu (DROP TABLE)</h2>
+<pre>DROP TABLE taula_izena;
+DROP TABLE IF EXISTS taula_izena;</pre>
+<p>Taula bat datuz hustutzeko baina bere egitura mantenduz:</p>
+<pre>TRUNCATE TABLE taula_izena;</pre>
+<div class="warn"><strong>Ordena garrantzitsua:</strong> bi taula kanpo-gako bidez erlazionatuta badaude, taula "semea" ezabatu behar da lehenik, edo aurretik murrizketa kendu, MySQL-k ez baitu uzten taula "gurasoa" ezabatzen beste batek erreferentzia egiten dion bitartean. Gure eszenatokian, horrek esan nahi du <code>MATRIKULA</code> eta <code>DEIALDIA</code> <code>IKASLEA</code> baino lehen ezabatu behar direla, eta <code>IRAKASGAIA</code> <code>IRAKASLEA</code> baino lehen — inoiz ez alderantziz.</div>
+<div class="practice"><span class="tag">Praktikatu zeuk</span>Exekutatu gabe oraindik (edo bereizitako proba-datu-base batean), idatzi zein ordenatan ezabatuko zenituzke institutuko bost taulak, inongo <code>DROP TABLE</code>-k mendekotasunengatik huts egin ez dezan.</div>
+
+<h2 id="n8">8. Datuak txertatu (INSERT)</h2>
+<pre>-- Zutabeak zehaztuz (beti gomendagarria)
+INSERT INTO IRAKASLEA (izena, abizena)
+VALUES ('Miren', 'Etxeberria');
+
+INSERT INTO IKASLEA (izena, abizena, jaiotze_data, email)
+VALUES ('Ane', 'Perez', '2005-03-14', 'ane.perez@ikastola.eus');
+
+-- Hainbat errenkada aldi berean, sententzia bakarrean
+INSERT INTO IKASLEA (izena, abizena, jaiotze_data, email) VALUES
+('Jon', 'Etxeberria', '2004-11-02', 'jon.etx@ikastola.eus'),
+('Iker', 'Marin', '2005-07-19', 'iker.marin@ikastola.eus');
+
+-- Erlazio-taulan txertatu, jada FK aktiboekin
+INSERT INTO IRAKASGAIA (izena, irakaslea) VALUES ('Matematika', 1);
+INSERT INTO MATRIKULA (ikaslea, irakasgaia, ikasturtea, nota) VALUES (1, 1, '2023-2024', 7.50);</pre>
+<p class="note">Ez da beharrezkoa <code>id</code> zutabea zehaztea <code>AUTO_INCREMENT</code> bada: MySQL-k hurrengo zenbaki eskuragarria esleitzen dio bakarrik. Ez da beharrezkoa <code>DEFAULT</code> duten zutabeak zehaztea ere, lehenetsitako balioa balio bazaizu. Azken <code>INSERT</code>-ean bere taulan existitzen ez den <code>ikaslea</code> edo <code>irakasgaia</code> bat erabiliko balitz, MySQL-k baztertuko luke kanpo-gakoa hausteagatik — egiaztapena ongi funtzionatzen ari da.</p>
+<div class="practice"><span class="tag">Praktikatu zeuk</span>Txertatu bi irakasle, hiru ikasle, bi irakasgai eta gutxienez lau matrikula, ikasle eta irakasgai desberdinak gurutzatuz. Horrekin nahikoa datu daude jarraian <code>UPDATE</code> eta <code>DELETE</code> praktikatzeko.</div>
+
+<h2 id="n9">9. Datuak aldatu (UPDATE)</h2>
+<pre>UPDATE IKASLEA
+SET email = 'posta.berria@ikastola.eus'
+WHERE id = 4;</pre>
+<p>Hainbat zutabe aldi berean alda daitezke:</p>
+<pre>UPDATE IKASLEA
+SET izena = 'Ane', abizena = 'Perez Goikoetxea'
+WHERE id = 4;
+
+UPDATE MATRIKULA
+SET nota = 8.25
+WHERE ikaslea = 1 AND irakasgaia = 1 AND ikasturtea = '2023-2024';</pre>
+<div class="warn"><strong><code>WHERE</code>-a ez da aukerazkoa praktikan.</strong> <code>WHERE</code> gabeko <code>UPDATE</code> batek taularen errenkada <em>guztiak</em> aldatzen ditu aldi berean. <code>UPDATE</code> bat exekutatu baino lehen, komeni da baldintza bera <code>SELECT</code> batean probatzea aurretik (hurrengo gidan ikusiko da) benetan zenbat errenkadari eragiten dion egiaztatzeko.</div>
+<div class="practice"><span class="tag">Praktikatu zeuk</span>Aldatu txertatu duzun matrikula baten nota. Ondoren saiatu —errorea ikusteko bakarrik, ez da beharrezkoa exekutatzea— <code>UPDATE</code> bera <code>WHERE</code> lerroa gabe idatziko bazenu zer gertatuko litzatekeen imajinatzen.</div>
+
+<h2 id="n10">10. Datuak ezabatu (DELETE)</h2>
+<pre>DELETE FROM MATRIKULA
+WHERE ikaslea = 4 AND irakasgaia = 1 AND ikasturtea = '2023-2024';
+
+-- Baldintza bakarra
+DELETE FROM IKASLEA
+WHERE id = 4;</pre>
+<div class="warn"><strong>UPDATE-rekin abisu bera:</strong> <code>DELETE FROM taula;</code> <code>WHERE</code> gabe errenkada guztiak ezabatzen ditu, banan-banan (<code>TRUNCATE</code>-tik ezberdin, taula kolpean hustutzen baitu ezabatze bakoitza erregistratu gabe). <code>id = 4</code> duen ikasleak oraindik matrikula edo deialdi erlazionaturik badu, bigarren <code>DELETE</code> horrek huts egingo du kanpo-gakoagatik, <code>ON DELETE CASCADE</code>-rekin definitu ez badira — 5. ataleko beste egiaztapen bat praktikan funtzionatzen.</div>
+<div class="practice"><span class="tag">Praktikatu zeuk</span>Ezabatu matrikula zehatz bat <code>DELETE</code>-rekin. Ondoren saiatu oraindik ezabatu gabeko matrikulak dituen ikasle bat ezabatzen, eta behatu phpMyAdmin-ek ematen duen errore-mezua — kanpo-gakoa datuak babesten ari da.</div>
+
+<h2 id="n11">11. Azken txuleta</h2>
+<table>
+<tr><th>Ekintza</th><th>Oinarrizko komandoa</th></tr>
+<tr><td>Datu-base sortu</td><td><code>CREATE DATABASE izena;</code></td></tr>
+<tr><td>Datu-base ezabatu</td><td><code>DROP DATABASE izena;</code></td></tr>
+<tr><td>Taula sortu</td><td><code>CREATE TABLE t (col MOTA, ...);</code></td></tr>
+<tr><td>Zutabe gehitu</td><td><code>ALTER TABLE t ADD col MOTA;</code></td></tr>
+<tr><td>Zutabe ezabatu</td><td><code>ALTER TABLE t DROP COLUMN col;</code></td></tr>
+<tr><td>Zutabearen mota aldatu</td><td><code>ALTER TABLE t MODIFY col MOTA;</code></td></tr>
+<tr><td>Zutabea berrizendatu</td><td><code>ALTER TABLE t CHANGE zaharra berria MOTA;</code></td></tr>
+<tr><td>Taula berrizendatu</td><td><code>ALTER TABLE t RENAME TO t2;</code></td></tr>
+<tr><td>Kanpo-gakoa gehitu</td><td><code>ALTER TABLE t ADD CONSTRAINT izena FOREIGN KEY (col) REFERENCES beste(col);</code></td></tr>
+<tr><td>Taula ezabatu</td><td><code>DROP TABLE t;</code></td></tr>
+<tr><td>Taula hustu</td><td><code>TRUNCATE TABLE t;</code></td></tr>
+<tr><td>Errenkada txertatu</td><td><code>INSERT INTO t (col1, col2) VALUES (v1, v2);</code></td></tr>
+<tr><td>Errenkadak aldatu</td><td><code>UPDATE t SET col = balioa WHERE baldintza;</code></td></tr>
+<tr><td>Errenkadak ezabatu</td><td><code>DELETE FROM t WHERE baldintza;</code></td></tr>
+</table>
+<p class="note">Honekin egituraren sorrera eta kudeaketa (DDL) eta datuena (DML) jasota geratzen dira, kontsultetan (<code>SELECT</code>) sartu gabe oraindik, hurrengo gidan landuko baitira taulek jada benetako balioak izatean.</p>
+
+</main>
+</div>
+
+<footer class="hb-foot">
+  <img src="logoak.png" alt="AENOR ER-1764/2001 eta IQNet ziurtagiriak · Harrobia Lanbide Heziketako Ikastola Integratua" width="867" height="97">
+  <p><strong>Harrobia Ikastola</strong> · Lanbide Heziketako Ikastola Integratua · Kantera plaza, 4 · Bilbo</p>
+</footer>
+
+<a href="#top" class="top-link" title="Gora itzuli" aria-label="Gora itzuli"><span class="hb-kubo"></span></a>
+</body>
+</html>

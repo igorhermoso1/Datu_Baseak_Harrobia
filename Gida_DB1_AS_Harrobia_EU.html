@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="eu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DB1_AS · Instalazio gida · Harrobia Ikastola</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Karla:wght@400;500;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red: #E2001A;
+  --red-dark: #B4000F;
+  --blue: #4FB6E0;
+  --blue-dark: #1D8FBF;
+  --blue-pale: #EAF7FC;
+  --ink: #1C2226;
+  --paper: #FFFFFF;
+  --stone: #F2FAFD;
+  --stone-line: #CDEAF3;
+  --graphite: #55565B;
+  --code-bg: #14222B;
+  --code-ink: #E7F3F8;
+  --radius: 3px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Karla', sans-serif;
+  font-size: 16.5px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+.cube { width: 34px; height: 34px; position: relative; flex-shrink: 0; }
+.cube svg { display:block; }
+
+header.top {
+  background: #fff;
+  color: var(--ink);
+  padding: 10px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 4px solid var(--red);
+  box-shadow: 0 2px 12px rgba(29,143,191,0.08);
+}
+header.top .brand { display: flex; align-items: center; gap: 1.4px;  }
+header.top .logo{display: flex; align-items: center; flex:1; justify-content: center; gap: 1;  }
+header.top .logo img.flotante{ width: 20%; height: 59%; margin-top: 0%; margin-right:0%;}
+header.top .brand-text {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  font-size: 22px;
+  text-transform: uppercase;
+  line-height: 1;
+  color: var(--ink);
+}
+header.top .brand-text span {
+  display: block;
+  font-family: 'Karla', sans-serif;
+  font-weight: 500;
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  color: var(--blue-dark);
+  text-transform: none;
+  margin-top: 4px;
+}
+header.top .course-tag {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-size: 13px;
+}
+header.top .course-tag .pill { padding: 5px 12px; border-radius: var(--radius); }
+header.top .course-tag .pill.a { background: var(--red); color: #fff; }
+header.top .course-tag .pill.b { background: var(--blue-pale); color: var(--blue-dark); border: 1px solid var(--stone-line); }
+
+.hero {
+  padding: 64px 32px 48px;
+  max-width: 960px;
+  margin: 0 auto;
+  background: linear-gradient(180deg, var(--stone) 0%, #fff 100%);
+}
+.hero .eyebrow {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 13px;
+  color: var(--red);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.hero .eyebrow::before { content: ""; width: 22px; height: 3px; background: var(--red); display: inline-block; }
+.hero h1 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 44px;
+  line-height: 1.05;
+  margin: 0 0 22px;
+  letter-spacing: -0.01em;
+  max-width: 18ch;
+  color: var(--ink);
+}
+.hero p.lede { font-size: 18px; color: var(--graphite); max-width: 62ch; margin: 0 0 14px; }
+.hero .warn {
+  margin-top: 28px;
+  background: #fff;
+  border: 1px solid var(--stone-line);
+  border-left: 4px solid var(--red);
+  padding: 16px 20px;
+  border-radius: var(--radius);
+  font-size: 15px;
+  color: #2c2c2e;
+}
+.hero .warn strong { color: var(--red-dark); }
+
+.layout {
+  display: grid;
+  grid-template-columns: 270px minmax(0,1fr);
+  gap: 0;
+  max-width: 1180px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+nav.toc-wrap {
+  position: sticky;
+  top: 76px;
+  align-self: start;
+  height: calc(100vh - 76px);
+  overflow-y: auto;
+  padding: 36px 20px 60px 32px;
+  background: var(--stone);
+  border-right: 1px solid var(--stone-line);
+}
+nav.toc-wrap .toc-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 12px;
+  color: var(--blue-dark);
+  margin-bottom: 14px;
+}
+.toc ul { list-style: none; margin: 0; padding-left: 14px; border-left: 1px solid var(--stone-line); }
+.toc > ul { padding-left: 0; border-left: none; }
+.toc li { margin: 3px 0; }
+.toc a {
+  color: var(--graphite);
+  text-decoration: none;
+  font-size: 13.5px;
+  line-height: 1.4;
+  display: block;
+  padding: 3px 0;
+  transition: color .15s ease;
+}
+.toc > ul > li > a {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 13.5px;
+  letter-spacing: .02em;
+  color: var(--ink);
+  margin-top: 14px;
+}
+.toc a:hover { color: var(--red); }
+
+main.content { padding: 40px 48px 100px; max-width: 820px; }
+
+main.content h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 28px;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  margin: 64px 0 6px;
+  padding-bottom: 14px;
+  border-bottom: 3px solid var(--blue);
+}
+main.content h2::before {
+  content: "";
+  display: inline-block;
+  width: 14px; height: 14px;
+  background: var(--red);
+  margin-right: 12px;
+  transform: rotate(45deg);
+  vertical-align: middle;
+}
+main.content h2:first-of-type { margin-top: 0; }
+
+main.content h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--blue-dark);
+  margin: 40px 0 12px;
+  padding-left: 14px;
+  border-left: 4px solid var(--red);
+}
+
+main.content p { margin: 0 0 16px; color: #2A2A2C; }
+main.content strong { color: var(--ink); }
+main.content hr { border: none; border-top: 1px solid var(--stone-line); margin: 56px 0; }
+
+main.content ul { padding-left: 22px; margin: 0 0 16px; }
+main.content ul li { margin-bottom: 6px; }
+main.content ul li::marker { color: var(--red); }
+
+main.content ol { list-style: none; counter-reset: step; padding-left: 0; margin: 0 0 20px; }
+main.content ol > li {
+  counter-increment: step;
+  position: relative;
+  padding: 10px 0 10px 46px;
+  margin-bottom: 4px;
+  border-bottom: 1px dashed var(--stone-line);
+}
+main.content ol > li:last-child { border-bottom: none; }
+main.content ol > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0; top: 9px;
+  width: 28px; height: 28px;
+  background: var(--red);
+  color: #fff;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius);
+}
+main.content ol > li > ol { margin-top: 10px; }
+main.content ol > li > ol > li::before { background: var(--blue-dark); }
+
+main.content code {
+  font-family: 'JetBrains Mono', monospace;
+  background: var(--blue-pale);
+  color: var(--red-dark);
+  padding: 2px 6px;
+  border-radius: var(--radius);
+  font-size: 0.86em;
+}
+
+main.content pre {
+  background: var(--code-bg);
+  color: var(--code-ink);
+  padding: 18px 20px;
+  border-radius: var(--radius);
+  overflow-x: auto;
+  margin: 0 0 20px;
+  border-left: 4px solid var(--blue);
+}
+main.content pre code { background: none; color: inherit; padding: 0; font-size: 13.5px; line-height: 1.6; }
+
+main.content blockquote {
+  margin: 24px 0;
+  padding: 16px 22px;
+  background: var(--blue-pale);
+  border-left: 4px solid var(--blue-dark);
+  border-radius: var(--radius);
+  color: #2c3c44;
+}
+main.content blockquote p:last-child { margin-bottom: 0; }
+
+main.content table { width: 100%; border-collapse: collapse; margin: 0 0 20px; font-size: 14.5px; }
+main.content table th, main.content table td { border: 1px solid var(--stone-line); padding: 8px 12px; text-align: left; }
+main.content table th {
+  background: var(--blue-dark);
+  color: #fff;
+  font-family: 'Barlow Condensed', sans-serif;
+  text-transform: uppercase;
+  font-size: 12.5px;
+  letter-spacing: .04em;
+}
+
+footer.foot {
+  background: var(--stone);
+  color: var(--graphite);
+  text-align: center;
+  padding: 34px 20px;
+  font-size: 13px;
+  font-family: 'Karla', sans-serif;
+  border-top: 1px solid var(--stone-line);
+}
+footer.foot strong { color: var(--ink); }
+footer.foot .cube { margin: 0 auto 14px; }
+
+a.top-link {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: var(--red);
+  color: #fff;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 18px;
+  box-shadow: 0 4px 14px rgba(29,143,191,.35);
+  z-index: 60;
+}
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  nav.toc-wrap { display:none; }
+  main.content { padding: 32px 22px 80px; max-width: 100%; }
+  .hero { padding: 44px 22px 32px; }
+  .hero h1 { font-size: 30px; }
+}
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+<link rel="icon" type="image/png" href="irudiak/kuboa.png">
+<link rel="stylesheet" href="harrobia.css">
+<script src="harrobia.js" defer></script>
+</head>
+<body>
+
+<header class="hb-bar" id="top">
+  <a class="hb-logo" href="index.html" title="Hasiera"><img src="irudiak/harrobia-logo.jpg" alt="Harrobia Lanbide Heziketako Ikastola Integratua" width="577" height="280"></a>
+  <nav class="hb-nav" aria-label="Gidak">
+    <a href="index.html">Hasiera</a>
+    <a href="Gida_DB1_AS_Harrobia_EU.html" aria-current="page">DB1 · Ubuntu</a>
+    <a href="Gida_DB3_AS_Harrobia_EU.html">DB3 · Windows Server</a>
+    <a href="Oinarriak_ER_Eredua.html">E-R eredua</a>
+    <a href="SQL_Gida_DDL_DML.html">SQL · DDL/DML</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="eyebrow">Oinarrizko instalazioak</div>
+  <h1>MySQL 8 zerbitzaria phpMyAdmin, DBeaver eta urruneko bezeroekin</h1>
+  <p class="lede">Gida osoa, klik-a-klik, <code>u22</code>-n zerbitzaria altxatzeko eta <code>u20</code> eta <code>w10</code>-tik konektatzeko phpMyAdmin, terminala, DBeaver eta HeidiSQL bidez.</p>
+  <div class="hb-tags"><span>DB1_AS</span><span>Ofimatika &gt; Datu-baseak</span><span>Mikroinformatika Sistemak eta Sareak</span></div>
+  <div class="warn"><strong>Ezer instalatu baino lehen:</strong> hasi 0. Zatitik. Hiru makinen arteko sarea ondo muntatuta ez badago, ondorengo urruneko konexio-pausorik bat ere ez da ibiliko.</div>
+</div>
+
+<div class="layout">
+  <nav class="toc-wrap">
+    <button type="button" class="toc-label">Aurkibidea</button>
+    <div class="toc">
+<ul>
+<li><a href="#0-zatia-hiru-makina-birtualen-arteko-sarea-muntatzea">0. ZATIA — Hiru makina birtualen arteko sarea muntatzea</a><ul>
+<li><a href="#01-zer-behar-dugun-zehazki">0.1. Zer behar dugun zehazki</a></li>
+<li><a href="#02-nat-sarea-sortu-virtualbox-en-urratsez-urrats">0.2. NAT Sarea sortu VirtualBox-en — urratsez urrats</a></li>
+<li><a href="#03-makina-birtual-bakoitza-labbd-sarera-konektatu-urratsez-urrats">0.3. Makina birtual bakoitza LabBD sarera konektatu — urratsez urrats</a></li>
+<li><a href="#04-sareak-funtzionatzen-duela-egiaztatu">0.4. Sareak funtzionatzen duela egiaztatu</a></li>
+<li><a href="#05-ikasgelako-sarean-lan-egiten-baduzue-zubi-egokitzailea">0.5. Ikasgelako sarean lan egiten baduzue (zubi-egokitzailea)</a></li>
+</ul>
+</li>
+<li><a href="#1-zatia-oinarrizko-sistema-eragileak-eta-guest-additions-instalatzea">1. ZATIA — Oinarrizko sistema eragileak eta Guest Additions instalatzea</a><ul>
+<li><a href="#11-u22-makina-birtuala-sortu-urratsez-urrats">1.1. "u22" makina birtuala sortu — urratsez urrats</a></li>
+<li><a href="#12-guest-additions-instalatu-u22-n-urratsez-urrats">1.2. Guest Additions instalatu "u22"-n — urratsez urrats</a></li>
+<li><a href="#13-u20-eta-w10-sortu-bezeroak_sarekoak-taldearen-barruan">1.3. "u20" eta "w10" sortu "bezeroak_sarekoak" taldearen barruan</a></li>
+</ul>
+</li>
+<li><a href="#2-zatia-instalazioa-u22-n-zerbitzaria">2. ZATIA — Instalazioa "u22"-n (zerbitzaria)</a><ul>
+<li><a href="#21-mysql-8-zerbitzaria-instalatu">2.1. MySQL 8 zerbitzaria instalatu</a></li>
+<li><a href="#22-phpmyadmin-instalatu">2.2. phpMyAdmin instalatu</a></li>
+<li><a href="#23-dbeaver-instalatu">2.3. DBeaver instalatu</a></li>
+</ul>
+</li>
+<li><a href="#3-zatia-bezeroetatik-u22-ra-urruneko-konexioak">3. ZATIA — Bezeroetatik "u22"-ra urruneko konexioak</a><ul>
+<li><a href="#31-u20-tik-phpmyadmin-ekin">3.1. "u20"-tik phpMyAdmin-ekin</a></li>
+<li><a href="#32-u20-tik-terminalarekin-eta-zerbitzariaren-desblokeoa">3.2. "u20"-tik terminalarekin, eta zerbitzariaren desblokeoa</a></li>
+<li><a href="#33-u20-tik-dbeaver-ekin">3.3. "u20"-tik DBeaver-ekin</a></li>
+<li><a href="#34-w10-tik-phpmyadmin-ekin">3.4. "w10"-tik phpMyAdmin-ekin</a></li>
+<li><a href="#35-w10-tik-komando-lerroarekin-cmd">3.5. "w10"-tik komando-lerroarekin (CMD)</a></li>
+<li><a href="#36-w10-tik-heidisql-ekin">3.6. "w10"-tik HeidiSQL-ekin</a></li>
+</ul>
+</li>
+<li><a href="#lan-ordenaren-laburpena">Lan-ordenaren laburpena</a></li>
+</ul>
+</div>
+
+  </nav>
+  <main class="content">
+    <p>Gida honek DB1_AS ariketa azaltzen du, klik-a-klik, pausorik alde batera utzi gabe: MySQL 8 zerbitzari bat muntatzea Ubuntu 22.04 makina batean, eta bi bezero-makinatatik (Ubuntu 20.04 bat eta Windows 10 bat) hari konektatzea phpMyAdmin, DBeaver, HeidiSQL eta terminal/kontsola erabiliz.</p>
+<p>Pakete bat ere ukitu baino lehen, funtsezko arazo bat konpontzen dugu: hiru makinek nola ikusten duten elkar eta nola ateratzen duten Internetera aldi berean. Hori da 0. Zatia. Ez alde batera utzi: sarea ondo muntatuta ez badago, ondorengo konexio urrutiko pausorik bat ere ez da ibiliko.</p>
+<p>Interfazeari buruzko oharra: menuen izen zehatzak apur bat aldatu daitezke VirtualBox-en 6.1 eta 7.x bertsioen artean. Ohikoena adieraziko dizut, eta bertsioaren arabera izena aldatzen denean, bi aukerak emango dizkizut ez galtzeko.</p>
+<hr />
+<h2 id="0-zatia-hiru-makina-birtualen-arteko-sarea-muntatzea">0. ZATIA — Hiru makina birtualen arteko sarea muntatzea</h2>
+<h3 id="01-zer-behar-dugun-zehazki">0.1. Zer behar dugun zehazki</h3>
+<p>Hiru makina ditugu:</p>
+<ul>
+<li><strong>u22</strong> → Ubuntu 22.04.4 LTS Desktop → zerbitzaria (MySQL 8 + phpMyAdmin + DBeaver)</li>
+<li><strong>u20</strong> → Ubuntu 20.04.6 LTS Desktop → bezeroa</li>
+<li><strong>w10</strong> → Windows 10 Profesionala → bezeroa</li>
+</ul>
+<p>Hirurek behar dute Internetera atera (paketeak instalatzeko eta programak deskargatzeko), elkar ikusi IP bidez (bezeroak zerbitzariaren helbidera konektatzen dira) eta IP hori automatikoki jaso DHCP bidez ("Automatikoa (DHCP)"). VirtualBox-en NAT egokitzaile arruntak Internet ematen du, baina makina bakoitza isolatuta uzten du; Barne Sareak kanpoarekiko isolatzen du. Muntatuko dugun soluzioa <strong>NAT Sarea (NAT Network)</strong> da, VirtualBox-en modu zehatz bat, hiru gauzak aldi berean egiten dituena.</p>
+<h3 id="02-nat-sarea-sortu-virtualbox-en-urratsez-urrats">0.2. NAT Sarea sortu VirtualBox-en — urratsez urrats</h3>
+<ol>
+<li>Ireki <strong>VirtualBox</strong>, klik bikoitza eginez ikonoaren gainean.</li>
+<li>VirtualBox Manager-en leiho nagusian, goiko barra begiratu. Bilatu <strong>"Fitxategia"</strong> menua (goian ezkerraldean) eta egin klik gainean.</li>
+<li>Menu zabalgarrian, egin klik <strong>"Tresnak"</strong> → <strong>"Sareen kudeatzailea"</strong> aukeran, edo <strong>"Hobespenak..."</strong> zure bertsioak azpimenu hori ez badu (VirtualBox 6.1-en zuzenean "Hobespenak" da; 7.x-en giltza-ikono baten atzean egon daiteke, "Tresnak" ikonoaren ondoan, leiho nagusiaren eskuinaldean — probatu hori "Hobespenak" ez baduzu aurkitzen "Fitxategia"-n).</li>
+<li>Konfigurazio-leiho berri bat irekitzen da. Leiho horren ezkerraldeko panelean kategoria zerrenda bat ikusiko duzu (Orokorra, Sarrera, Eguneratu, Hizkuntza, Pantaila, Sarea, Proxy...). Egin klik <strong>"Sarea"</strong> kategorian.</li>
+<li>"Sarea" panelaren barruan bi fitxa ikusiko dituzu goian: "Ostalari-soilik egokitzaileak" eta <strong>"NAT Sareak"</strong>. Egin klik <strong>"NAT Sareak"</strong> fitxan.</li>
+<li>Zerrenda bat ikusiko duzu (ziurrenik hutsik) eta, eskuinaldean, ikono txiki batzuk zutabean. Lehenengoa, "+" berde batekin, gehitzeko da. Egin klik <strong>"+"</strong> ikono horretan.</li>
+<li>Errenkada berri bat agertzen da zerrendan, lehenetsitako izen batekin (<code>NatNetwork-1</code> antzekoa) eta <code>10.0.2.0/24</code> motako barruti batekin.</li>
+<li>Errenkada hautatuta dagoela, egin klik zutabe horretako <strong>arkatz</strong> ikonoan (editatu), edo egin klik bikoitza zuzenean errenkadaren gainean.</li>
+<li>Sarea editatzeko formulario bat irekitzen da. Bete honela, eremuz eremu:<ul><li><strong>Sarearen izena</strong>: ezabatu lehenetsitako testua eta idatzi <code>LabBD</code>.</li><li><strong>Sarearen CIDR (IPv4)</strong>: utzi dagoen bezala (adibidez <code>10.0.20.0/24</code>); ez utzi hutsik.</li><li><strong>"DHCP onartzen du"</strong> laukia: egin klik gainean ✓ marka agertu arte (jada markatuta badago, utzi horrela).</li><li><strong>"IPv6 onartzen du"</strong> laukia: ez markatu, ez dugu behar ariketa honetarako.</li><li><strong>"Sarea gaituta"</strong> laukia (agertzen bada, zerrendan bertan egon daiteke, sarearen izenaren ondoan): ziurtatu markatuta dagoela.</li></ul></li>
+<li>Egin klik formulario horretako <strong>"Onartu"</strong> botoian aldaketak gordetzeko.</li>
+<li>Egin klik Hobespenen leiho handiaren <strong>"Onartu"</strong> botoian (edo "OK") itxi ahal izateko.</li>
+</ol>
+<p><code>LabBD</code> sarea jada existitzen da VirtualBox-en barruan. Oraindik ez dago makina bati ere konektatuta: hori banaka egiten da makina bakoitzean, hurrengo pausoan.</p>
+<h3 id="03-makina-birtual-bakoitza-labbd-sarera-konektatu-urratsez-urrats">0.3. Makina birtual bakoitza <code>LabBD</code> sarera konektatu — urratsez urrats</h3>
+<p>Sekuentzia hau osorik hiru aldiz errepikatu: bat <code>u22</code>-rentzat, bestea <code>u20</code>-rentzat eta bestea <code>w10</code>-rentzat. Egin makina <strong>itzalita</strong> dagoela (piztuta badago, itzali lehenengo: klik eskuinarekin makinaren gainean → "Itzali" → "Itzaltze-seinalea bidali", edo besterik gabe itxi saioa gonbidatu-sistema eragilearen barruan).</p>
+<ol>
+<li>VirtualBox Manager-en leiho nagusian, ezkerraldeko panelean makina birtualen zerrenda ikusiko duzu. Egin <strong>klik bakarra</strong> makinaren izenaren gainean (adibidez <code>u22</code>) hautatzeko (urdinez nabarmentzen da).</li>
+<li>Egin klik <strong>"Konfigurazioa"</strong> botoian (engranaje laranja ikonoa, goiko tresna-barran, edo klik eskuinarekin makinaren gainean → "Konfigurazioa").</li>
+<li>Makina horren konfigurazio-leihoa irekitzen da. Leiho horren ezkerraldeko panelean zerrenda bat ikusiko duzu: Orokorra, Sistema, Pantaila, Biltegiratzea, Audioa, <strong>Sarea</strong>, Serie-portuak, USB, Partekatutako karpetak. Egin klik <strong>"Sarea"</strong>-n.</li>
+<li>Goian fitxa horizontal batzuk ikusiko dituzu: "1. Egokitzailea", "2. Egokitzailea", "3. Egokitzailea", "4. Egokitzailea". Ziurtatu <strong>"1. Egokitzailea"</strong> fitxan zaudela (normalean lehenetsita dago hautatuta).</li>
+<li>Markatu <strong>"Sare-egokitzailea gaitu"</strong> laukia oraindik markatu ez bada (klik gainean ✓ ikusi arte).</li>
+<li>Justu azpian <strong>"Konektatuta hona:"</strong> izeneko zerrenda zabalgarri bat dago. Egin klik gainean zabaltzeko.</li>
+<li>Agertzen den zerrendan (NAT, Egokitzaile brigekoa, Barne sarea, Ostalari-soilik egokitzailea, <strong>NAT Sarea</strong>, Sare generikoa, Hodeiko sarea...), egin klik <strong>"NAT Sarea"</strong>-n.</li>
+<li>"NAT Sarea" aukeratu bezain laster, bigarren zerrenda zabalgarri bat agertzen da azpian, <strong>"Izena:"</strong> izenekoa. Egin klik gainean eta hautatu <strong><code>LabBD</code></strong> (0.2 pausoan sortu zenuen sarea).</li>
+<li>Egin klik <strong>"Onartu"</strong>-n, konfigurazio-leihoaren eskuin-behean, gordetzeko eta ixteko.</li>
+</ol>
+<p>Errepikatu 9 pauso zehatz horiek <code>u20</code>-rentzat eta <code>w10</code>-rentzat.</p>
+<h3 id="04-sareak-funtzionatzen-duela-egiaztatu">0.4. Sareak funtzionatzen duela egiaztatu</h3>
+<ol>
+<li>Piztu <code>u22</code>, VirtualBox Manager-en bere izenaren gainean klik bikoitza eginez (edo hautatu eta botoi berde <strong>"Abiarazi"</strong> sakatuz).</li>
+<li>Ubuntu-ren mahaigainean sartu ondoren, ireki terminal bat: klik eskuinarekin mahaigainaren gainean → "Ireki terminala", edo bilatu "Terminala" aplikazio-bilatzailean (lupa ikonoa edo lauki-sarearen ikonoa alboko barran) eta egin klik emaitzaren gainean.</li>
+<li>Idatzi komando hau eta sakatu <strong>Enter</strong>:</li>
+</ol>
+<pre><code>ip a</code></pre>
+<ol start="4">
+<li>Bilatu emaitzan <code>2: enp0s3:</code> antzeko blokea (izen zehatza aldatu daiteke). Bloke horren barruan bilatu <code>inet</code>-ekin hasten den lerroa (ez <code>inet6</code>), adibidez <code>inet 10.0.20.10/24</code>. Helbide hori, azken barra eta zenbakia kenduta (<code>10.0.20.10</code> adibide honetan), da <code>u22</code>-ren IPa. <strong>Idatzi papertxo batean edo testu-fitxategi batean</strong>, etengabe beharko duzu 3. Zatian.</li>
+<li>Interneteko irteera egiaztatzeko, idatzi:</li>
+</ol>
+<pre><code>ping -c 4 8.8.8.8</code></pre>
+<p>Sakatu Enter. Lau erantzun-lerro ikusten badituzu denborarekin (<code>64 bytes from 8.8.8.8...</code>), Interneteko irteera zuzena da. Horren ordez "Network is unreachable" ikusten baduzu edo ezer ez badu erantzuten, berrikusi 0.3 pausoa: seguruenik 1. Egokitzailea ez zen ondo konektatu "NAT Sarea" / <code>LabBD</code>-ra.</p>
+<ol start="6">
+<li>Errepikatu atal hau (piztu, terminala ireki, <code>ip a</code>, <code>ping -c 4 8.8.8.8</code>) <code>u20</code>-n. <code>w10</code>-n baliokidea da: <strong>Komando-lerroa</strong> ireki (bilatu "cmd" Windows-en bilatzailean, klik "Símbolo del sistema"-n), idatzi <code>ipconfig</code> eta sakatu Enter IPa ikusteko, eta <code>ping 8.8.8.8</code> Internet egiaztatzeko.</li>
+</ol>
+<h3 id="05-ikasgelako-sarean-lan-egiten-baduzue-zubi-egokitzailea">0.5. Ikasgelako sarean lan egiten baduzue (zubi-egokitzailea)</h3>
+<p>Irakasleak makinak zuzenean zentroko sare fisikora konektatzen baditu NAT Sarearen ordez, makina bakoitzean hau egingo zenuke horren ordez (0.2 eta 0.3 pausoak osorik ordezkatu):</p>
+<ol>
+<li>VirtualBox Manager → hautatu makina → <strong>"Konfigurazioa"</strong> botoia → <strong>"Sarea"</strong> kategoria → <strong>"1. Egokitzailea"</strong> fitxa.</li>
+<li>Markatu <strong>"Sare-egokitzailea gaitu"</strong>.</li>
+<li><strong>"Konektatuta hona:"</strong>-n hautatu <strong>"Egokitzaile brigekoa"</strong>.</li>
+<li>Azpian agertzen den <strong>"Izena:"</strong> zerrenda zabalgarrian, hautatu zure ordenagailuaren benetako sare-txartel fisikoa (kablea edo wifia konektatuta duzuna; hainbat baduzu, aukeratu normalean nabigatzeko erabiltzen duzuna).</li>
+<li>Klik <strong>"Onartu"</strong>-n.</li>
+</ol>
+<p>Horrela VM bakoitza ikasgelako beste ordenagailu bat balitz bezala portatzen da: benetako routerraren IPa jasotzen du DHCP bidez, Internet du, eta ikasgelako makina guztiek elkar ikusten dute. Modu hau egokiagoa da zu eta zure ikaskideak router fisiko berera konektatuta bazaudete.</p>
+<p>Sarea erabakita eta egiaztatuta, makinak eraikitzera goaz.</p>
+<hr />
+<h2 id="1-zatia-oinarrizko-sistema-eragileak-eta-guest-additions-instalatzea">1. ZATIA — Oinarrizko sistema eragileak eta Guest Additions instalatzea</h2>
+<h3 id="11-u22-makina-birtuala-sortu-urratsez-urrats">1.1. "u22" makina birtuala sortu — urratsez urrats</h3>
+<ol>
+<li>Ireki VirtualBox Manager. Goiko tresna-barran, egin klik <strong>"Berria"</strong> botoian (izar edo "+" urdin ikonoa).</li>
+<li>"Makina birtuala sortu" morroia irekitzen da. Lehenengo eremuan, <strong>"Izena"</strong>, idatzi <code>u22</code>.</li>
+<li>Azpian, <strong>"Makinaren karpeta"</strong>-n, utzi proposatzen den bide-izena.</li>
+<li><strong>"Mota"</strong>-n utzi <code>Linux</code>. <strong>"Bertsioa"</strong>-n zabaldu eta hautatu <code>Ubuntu (64-bit)</code>.</li>
+<li>Egin klik <strong>"Hurrengoa"</strong>-n.</li>
+<li><strong>"Hardwarea"</strong> pantailan, mugitu graduatzailea edo idatzi zuzenean <strong>Oinarrizko memoria (RAM)</strong> kopurua: jarri gutxienez <code>2048</code> MB, eta <code>4096</code> MB zure ordenagailuak 8 GB RAM fisiko edo gehiago badu.</li>
+<li><strong>"Prozesadoreak"</strong>-n, jarri <code>2</code>-an graduatzaileak uzten badu.</li>
+<li>Egin klik <strong>"Hurrengoa"</strong>-n.</li>
+<li><strong>"Disko gogorra"</strong> pantailan, utzi markatuta <strong>"Sortu disko gogor birtual bat orain"</strong> aukera eta egin klik <strong>"Hurrengoa"</strong>-n.</li>
+<li>Diskoaren mota/tamaina pantailan, utzi <strong>VDI</strong> mota eta <strong>"Dinamikoki erreserbatua"</strong> markatuta, eta tamainan idatzi <code>20</code> GB edo gehiago.</li>
+<li>Egin klik <strong>"Sortu"</strong>-n. <code>u22</code> makina VirtualBox Manager-en ezkerraldeko zerrendan agertzen da orain, itzalita.</li>
+<li>Hautatu <code>u22</code> klik batekin eta sakatu <strong>"Konfigurazioa"</strong> (engranaje ikonoa).</li>
+<li>Joan <strong>"Biltegiratzea"</strong> kategoriara leiho horren ezkerraldeko panelean.</li>
+<li>Erdiko zuhaitzean disko optiko huts baten ikonoa ikusiko duzu ("Kontrolagailua: IDE — Hutsa" antzeko zerbait dio). Egin klik ikono horren gainean hautatzeko.</li>
+<li>Eskuinean disko urdin baten ikonoa agertzen da "Unitate optikoa" etiketaren ondoan. Egin klik disko-ikono horretan.</li>
+<li>Zabaltzen den menuan, egin klik <strong>"Aukeratu disko-fitxategi bat..."</strong>-n.</li>
+<li>Nabigatu fitxategi-esploratzailean <strong>Ubuntu 22.04.4 LTS Desktop</strong> ISO irudia deskargatuta duzun tokira eta egin klik bikoitza <code>.iso</code> fitxategiaren gainean hautatzeko.</li>
+<li>Egin klik <strong>"Onartu"</strong>-n Konfigurazio-leihoa ixteko.</li>
+<li>Aplikatu 0.3 ataleko sarea makina honi, oraindik egin ez baduzu.</li>
+<li>Hautatu <code>u22</code> eta sakatu botoi berde <strong>"Abiarazi"</strong> (edo klik bikoitza VM-aren izenaren gainean).</li>
+<li>Ubuntu instalatzailea abiarazten da. Jarraitu pantaila hauek ordenean, <strong>"Jarraitu"</strong> edo "Next" sakatuz pantaila bakoitzaren ondoren:<ul>
+<li>Hizkuntza: hautatu "Euskara" (edo nahiago duzuna) eta klik <strong>"Instalatu Ubuntu"</strong>-n.</li>
+<li>Teklatu-banaketa: hautatu "Euskara (Espainia)" eta klik <strong>"Jarraitu"</strong>-n.</li>
+<li>Instalazio mota: hautatu <strong>"Instalazio arrunta"</strong>, utzi markatuta "Eguneraketak deskargatu..." laukiak agertzen badira, klik <strong>"Jarraitu"</strong>-n.</li>
+<li>Instalazio mota (diskoa): hautatu <strong>"Ezabatu diskoa eta instalatu Ubuntu"</strong> (disko birtual berri bat da, ez dago benetako ezer galtzeko arriskurik), klik <strong>"Instalatu orain"</strong>-n, eta baieztatu <strong>"Jarraitu"</strong>-rekin agertzen den abisuan.</li>
+<li>Ordu-eremua: egin klik mapan zure eremuan edo hautatu zerrenda zabalgarritik, klik <strong>"Jarraitu"</strong>-n.</li>
+<li>Erabiltzailearen datuak: bete "Zure izena" (adibidez <code>mss2</code>), "Ekipoaren izena" (utzi lehenetsita), "Erabiltzaile-izena" eta "Pasahitza" (idatzi bi aldiz), klik <strong>"Jarraitu"</strong>-n.</li>
+</ul>
+</li>
+<li>Itxaron aurrerapen-barra instalazioa amaitu arte. <strong>"Berrabiarazi orain"</strong> abisua agertzen denean, egin klik botoi horretan.</li>
+<li>Sistemak instalazio-euskarria kentzeko eta Enter sakatzeko eskatuko du; VM batean dagoenez, sakatu <strong>Enter</strong> besterik gabe VM-aren leihoan, VirtualBoxek automatikoki egozten du ISOa.</li>
+<li>Sistema berrabiarazi eta saio-hasierako pantailara iristen denean, idatzi sortu zenuen pasahitza eta sartu.</li>
+</ol>
+<h3 id="12-guest-additions-instalatu-u22-n-urratsez-urrats">1.2. Guest Additions instalatu "u22"-n — urratsez urrats</h3>
+<ol>
+<li><code>u22</code> piztuta eta saioa hasita dagoela, joan makina birtualaren leihora eta begiratu bere menu-barra propioari (VM-aren leihoaren goialdean, ez VirtualBox Manager-ekoa): <strong>Agiria, Makina, Ikusi, Sarrera, Gailuak, Laguntza</strong>.</li>
+<li>Egin klik <strong>"Gailuak"</strong>-n.</li>
+<li>Zabaltzen den menuan, egin klik <strong>"Sartu Guest Additions CD irudia..."</strong>-n.</li>
+<li>Ubuntu-ren barruan software hori exekutatu nahi duzun galdetzen duen leiho bat agertu daiteke; agertzen bada, egin klik <strong>"Exekutatu"</strong>-n edo "Ezeztatu" (ezeztatzen baduzu, eskuz egingo duzu terminaletik, fidagarriena baita). Terminalatik egingo dugu ez huts egiteko:</li>
+<li>Ireki terminal bat (klik eskuinarekin mahaigainean → "Ireki terminala", edo bilatu "Terminala" aplikazio-ikonoan).</li>
+<li>Idatzi eta exekutatu, lerroz lerro, Enter sakatuz lerro bakoitzaren ondoren:</li>
+</ol>
+<pre><code>sudo apt-get update</code></pre>
+<p>(zure erabiltzailearen pasahitza eskatuko dizu; idatzi, ezer ikusten ez bada ere idazten duzun bitartean, eta sakatu Enter)</p>
+<pre><code>sudo apt-get install build-essential dkms linux-headers-$(uname -r)</code></pre>
+<p>(<code>¿Desea continuar? [S/n]</code> galdetzen badu, idatzi <code>s</code> eta sakatu Enter)</p>
+<ol start="7">
+<li>Ireki fitxategi-kudeatzailea (karpeta-ikonoa alboko barran) eta sartu "VBox_GAs_7.x.x" antzeko izena duen muntatutako diskoan. Idatzi izen hori, edo besterik gabe terminalean idatzi:</li>
+</ol>
+<pre><code>cd /media/$USER/VBox_GAs*</code></pre>
+<p>eta sakatu Enter (<code>$USER</code> zure erabiltzaile-izenarekin betetzen da bakarrik).</p>
+<ol start="8">
+<li>Exekutatu:</li>
+</ol>
+<pre><code>sudo ./VBoxLinuxAdditions.run</code></pre>
+<p>Sakatu Enter, idatzi zure pasahitza eskatzen badu, eta itxaron prozesua amaitu arte (kernel-moduluei buruzko hainbat lerro ikusiko dituzu).</p>
+<ol start="9">
+<li>Amaitzen denean, berrabiarazi:</li>
+</ol>
+<pre><code>sudo reboot</code></pre>
+<ol start="10">
+<li>Berrabiarazi ondoren, joan VM-aren leihoko <strong>"Ikusi"</strong> menura eta egin klik <strong>"Doitu automatikoki gonbidatuaren pantaila"</strong>-n leihoaren tamainara egokitzeko.</li>
+<li>Aukerakoa baina gomendagarria: itzuli <strong>Konfigurazioa → Orokorra → "Aurreratua" fitxa</strong>-ra (makina itzalita dagoela) eta <strong>"Partekatutako arbela"</strong> eta <strong>"Arrastatu eta jaregin"</strong>-en hautatu <strong>"Bi noranzkoak"</strong> bi zerrenda zabalgarrietan, zure ordenagailuaren eta VM-aren artean kopiatu eta itsatsi ahal izateko.</li>
+</ol>
+<h3 id="13-u20-eta-w10-sortu-bezeroak_sarekoak-taldearen-barruan">1.3. "u20" eta "w10" sortu "bezeroak_sarekoak" taldearen barruan</h3>
+<ol>
+<li>Errepikatu <strong>zehazki</strong> 1.1 atalaren 24 pausoak, hau bakarrik aldatuz:<ul><li>VM-aren izena: <code>u20</code>.</li><li>Muntatzeko ISOa: <strong>Ubuntu 20.04.6 LTS Desktop</strong>.</li></ul></li>
+<li>Errepikatu 1.2 atala osorik (Guest Additions) <code>u20</code>-rentzat.</li>
+<li>Sortu orain <code>w10</code>:<ul><li><strong>"Berria"</strong> botoia VirtualBox Manager-en.</li><li>Izena: <code>w10</code>. Mota: <code>Microsoft Windows</code>. Bertsioa: <code>Windows 10 (64-bit)</code>. Klik <strong>"Hurrengoa"</strong>-n.</li><li>Memoria: <code>4096</code> MB posible bada. Klik <strong>"Hurrengoa"</strong>-n.</li><li>Disko gogorra: "Sortu disko gogor birtual bat orain", VDI mota, "Dinamikoki erreserbatua", tamaina <code>40</code> GB (Windows-ek Ubuntu baino gehiago hartzen du). Klik <strong>"Sortu"</strong>-n.</li><li>Hautatu <code>w10</code> → <strong>"Konfigurazioa"</strong> → <strong>"Biltegiratzea"</strong> → klik disko optiko hutsean → eskuineko disko-ikonoa → <strong>"Aukeratu disko-fitxategi bat..."</strong> → hautatu <strong>Windows 10 Profesionala</strong>-ren <code>.iso</code>-a. Klik <strong>"Onartu"</strong>-n.</li><li>Aplikatu 0.3 atalko sarea.</li><li>Sakatu <strong>"Abiarazi"</strong> eta jarraitu Windows-en instalatzailea: hizkuntza/ordua/teklatua → klik <strong>"Hurrengoa"</strong> → klik <strong>"Instalatu orain"</strong> → produktu-gakoa eskatzen badu, klik <strong>"Ez daukat produktu-gakorik"</strong> → hautatu <strong>"Windows 10 Pro"</strong> edizioa → markatu lizentzia onartzeko laukia eta klik <strong>"Hurrengoa"</strong> → hautatu <strong>"Pertsonalizatua: instalatu Windows soilik"</strong> → hautatu agertzen den disko bakarra (birtuala) eta klik <strong>"Hurrengoa"</strong>.</li><li>Itxaron instalatu eta bere kabuz hainbat aldiz berrabiarazi arte. Erabiltzailea konfiguratzeko eskatzen duenean, hautatu <strong>"Erabilera pertsonalerako konfigurazioa"</strong>, gero <strong>"Lineaz kanpo"</strong> edo "Erabili kontu lokala" eskaintzen badu, eta sortu erabiltzaile eta pasahitz bat.</li></ul></li>
+<li>Guest Additions <code>w10</code>-n: VM piztuta dagoela, VM-aren leihoaren menu-barran joan <strong>"Gailuak" → "Sartu Guest Additions CD irudia..."</strong>-ra. Windows-en barruan, ireki <strong>Fitxategi-esploratzailea</strong> (karpeta-ikonoa ataza-barran), sartu <strong>"Ekipo hau"</strong>-n, egin klik bikoitza agertzen den CD unitatean ("VirtualBox Guest Additions" antzeko izena), eta barruan egin klik bikoitza <strong><code>VBoxWindowsAdditions.exe</code></strong>-n. Jarraitu morroia <strong>"Next"</strong> sakatuz pantaila bakoitzean eta <strong>"Install"</strong> azkenean; Windows-ek kontrolatzailearen fabrikatzailea fidagarria den galdetzen badu, klik <strong>"Instalatu"</strong>-n. Amaitzean, markatu <strong>"Reboot now"</strong> eta klik <strong>"Finish"</strong>-en.</li>
+<li>Azkenik, VirtualBox Manager-en, egin klik <code>u20</code>-n <strong>Ctrl</strong> tekla sakatuta mantenduz, eta egin klik <code>w10</code>-n ere (horrela biak aldi berean hautatzen dituzu). Biak hautatuta, klik eskuinarekin edozeinen gainean → <strong>"Elkartu"</strong>. Karpeta berri bat agertuko da lehenetsitako izen batekin; egin klik bikoitza karpeta horren izenaren gainean editatu ahal izateko, idatzi <code>bezeroak_sarekoak</code> eta sakatu Enter.</li>
+<li>Egiaztatu 0.4 atalarekin hiru makinek IPa eta Interneteko irteera dutela jarraitu baino lehen.</li>
+</ol>
+<hr />
+<h2 id="2-zatia-instalazioa-u22-n-zerbitzaria">2. ZATIA — Instalazioa "u22"-n (zerbitzaria)</h2>
+<h3 id="21-mysql-8-zerbitzaria-instalatu">2.1. MySQL 8 zerbitzaria instalatu</h3>
+<ol>
+<li><code>u22</code>-ren barruan, ireki terminal bat.</li>
+<li>Idatzi eta exekutatu banan-banan, lerro bakoitzaren ondoren Enter sakatuz eta amaitu arte itxaronez hurrengoa idatzi baino lehen:</li>
+</ol>
+<pre><code>sudo apt-get update
+sudo apt-get install mysql-server</code></pre>
+<p><code>¿Desea continuar? [S/n]</code> galdetzen badu, idatzi <code>s</code> eta Enter.</p>
+<pre><code>sudo apt-get install mysql-client</code></pre>
+<ol start="3">
+<li>Sartu MySQL-ren kontsolan root gisa:</li>
+</ol>
+<pre><code>sudo mysql -u root -p</code></pre>
+<p>Sakatu Enter. <code>Enter password:</code> eskatuko dizu; instalazio berri batean oraindik ez dago pasahitzik, beraz sakatu <strong>Enter</strong> ezer idatzi gabe.</p>
+<ol start="4">
+<li>Barruan zaudela <code>mysql&gt;</code> gonbita ikusiko duzu. Idatzi zehazki lerro hau (komatxoak eta puntu eta koma barne) eta sakatu Enter:</li>
+</ol>
+<pre><code>alter user root@localhost identified with caching_sha2_password by '1617@M$$';</code></pre>
+<p><code>caching_sha2_password</code> erabiltzen dugu <code>mysql_native_password</code>-en ordez: gaur egungo autentifikazio-metodo estandarra da eta gida honetan erabiliko ditugun bezero guztiek modu natiboan onartzen dute (phpMyAdmin, DBeaver, Ubuntu-ko bezeroa, Windows-eko bezeroa eta HeidiSQL).</p>
+<ol start="5">
+<li><code>Query OK, 0 rows affected</code> erantzun beharko luke. Orain idatzi:</li>
+</ol>
+<pre><code>exit;</code></pre>
+<p>eta sakatu Enter irteteko. Gorde toki seguru batean <code>1617@M$$</code> pasahitza (edo zuk ordez jarri duzuna), hurrengo pauso gehienetan beharko duzu.</p>
+<h3 id="22-phpmyadmin-instalatu">2.2. phpMyAdmin instalatu</h3>
+<ol>
+<li><code>u22</code>-ko terminal berean, idatzi:</li>
+</ol>
+<pre><code>sudo apt-get install phpmyadmin</code></pre>
+<p>eta sakatu Enter.</p>
+<ol start="2">
+<li>Prozesuan zehar pantaila urdin bat agertuko da, automatikoki zein web-zerbitzari konfiguratu galdetuz, <code>apache2</code> eta <code>lighttpd</code> agertzen diren zerrenda batekin. Erabili <strong>teklatuko geziak</strong> <code>apache2</code>-ra mugitzeko, eta sakatu <strong>zuriune-barra</strong> markatzeko (asterisko bat <code>*</code> agertu behar da aurretik). Sakatu <strong>Tab</strong> kurtsorea <code>&lt;Ok&gt;</code> botoi nabarmendura mugitzeko, eta sakatu <strong>Enter</strong>.</li>
+</ol>
+<ol start="3">
+<li>Jarraian galdetzen du datu-basea <code>dbconfig-common</code>-ekin konfiguratu nahi duzun. Erabili geziak <strong><code>&lt;No&gt;</code></strong> hautatzeko eta sakatu <strong>Enter</strong>.</li>
+</ol>
+<ol start="4">
+<li>Instalazioa amaitzen denean, berrabiarazi Apache:</li>
+</ol>
+<pre><code>sudo service apache2 restart</code></pre>
+<ol start="5">
+<li>Ireki <strong>Firefox</strong> nabigatzailea <code>u22</code>-ren barruan (ikonoa alboko barran edo ataza-barran) eta helbide-barran idatzi:</li>
+</ol>
+<pre><code>localhost/phpmyadmin</code></pre>
+<p>eta sakatu Enter. phpMyAdmin-en saio-hasierako pantaila ikusi beharko zenuke.</p>
+<ol start="6">
+<li>Horren ordez errore bat edo pantaila hutsa ikusten baduzu, itzuli terminalera eta exekutatu:</li>
+</ol>
+<pre><code>sudo apt-get install libapache2-mod-php php-mbstring php8.1-mbstring
+sudo service apache2 restart</code></pre>
+<p>eta birkargatu nabigatzailearen orria (F5).</p>
+<ol start="7">
+<li>Saio-hasierako pantailan, idatzi <code>root</code> "Erabiltzailea"-n eta <code>1617@M$$</code> (zure pasahitza) "Pasahitza"-n, eta egin klik <strong>"Jarraitu"</strong>-n.</li>
+</ol>
+<h3 id="23-dbeaver-instalatu">2.3. DBeaver instalatu</h3>
+<ol>
+<li><code>u22</code>-n, ireki Firefox eta helbide-barran idatzi <code>dbeaver.io</code> eta sakatu Enter.</li>
+<li>Egin klik webguneko goiko menuko <strong>"Download"</strong> loturan edo botoian.</li>
+<li>Linux-i dagokion atalean, egin klik <strong>"Linux Debian package (installer x86)"</strong> loturan. <code>.deb</code> fitxategi bat deskargatuko da.</li>
+<li>Nabigatzaileak fitxategiarekin zer egin galdetzen duenean, hautatu <strong>"Gorde fitxategia"</strong> eta klik <strong>"Onartu"</strong>-n.</li>
+<li>Ireki terminal bat eta idatzi:</li>
+</ol>
+<pre><code>cd ~/Deskargak</code></pre>
+<p>(zure sistema ingelesez badago, karpeta <code>~/Downloads</code> da; erabili <code>cd ~/Downloads</code> kasu horretan). Sakatu Enter.</p>
+<ol start="6">
+<li>Idatzi (doitu fitxategiaren izen zehatza desberdina bada; <code>dbeaver</code> idatzi eta <strong>Tab</strong> tekla sakatu dezakezu sistemak izena osa dezan):</li>
+</ol>
+<pre><code>sudo dpkg -i dbeaver-ce_*.deb</code></pre>
+<p>Sakatu Enter eta idatzi zure pasahitza eskatzen badu.</p>
+<ol start="7">
+<li>Mendekotasun-erroreak agertzen badira amaieran, exekutatu:</li>
+</ol>
+<pre><code>sudo apt-get install -f</code></pre>
+<p>eta sakatu Enter.</p>
+<ol start="8">
+<li>Ireki aplikazio-menua (puntu-sareta ikonoa, normalean behean ezkerraldean alboko barran) eta bilatu <code>dbeaver</code> idatziz; egin klik agertzen den DBeaver-en ikonoaren gainean.</li>
+</ol>
+<ol start="9">
+<li>DBeaver-en lehen pantailan, ongietorri-morroi bat agertzen bada, itxi edo klik "Cancelar"/"Skip"-en.</li>
+</ol>
+<ol start="10">
+<li>Joan goiko <strong>"Database"</strong> menura (edo "+" enufe-formako ikonoa tresna-barran) → <strong>"New Database Connection"</strong>.</li>
+</ol>
+<ol start="11">
+<li>Agertzen den leihoan, hautatu <strong>MySQL</strong> ikono-zerrendatik eta egin klik <strong>"Next"</strong>-en.</li>
+</ol>
+<ol start="12">
+<li>Bete: <strong>Server Host</strong>: <code>localhost</code>. <strong>Port</strong>: <code>3306</code>. <strong>Username</strong>: <code>root</code>. <strong>Password</strong>: <code>1617@M$$</code>. Markatu <strong>"Save password locally"</strong> laukia.</li>
+</ol>
+<ol start="13">
+<li>Egin klik <strong>"Test Connection..."</strong>-en. MySQL kontrolatzailea falta dela abisatzen badu, egin klik <strong>"Download"</strong>-en eta itxaron. Testak "Connected" ematen badu, egin klik <strong>"Finish"</strong>-en.</li>
+</ol>
+<hr />
+<h2 id="3-zatia-bezeroetatik-u22-ra-urruneko-konexioak">3. ZATIA — Bezeroetatik "u22"-ra urruneko konexioak</h2>
+<h3 id="31-u20-tik-phpmyadmin-ekin">3.1. "u20"-tik phpMyAdmin-ekin</h3>
+<ol>
+<li>Piztu <code>u20</code> itzalita badago.</li>
+<li>Ireki Firefox <code>u20</code>-ren barruan.</li>
+<li>Helbide-barran idatzi <code>http://</code> gero 0.4 atalean idatzi zenuen <code>u22</code>-ren IPa, gero <code>/phpmyadmin</code>. Adibidez:</li>
+</ol>
+<pre><code>http://10.0.20.10/phpmyadmin</code></pre>
+<p>eta sakatu Enter.</p>
+<ol start="4">
+<li>phpMyAdmin-en saio-hasierako pantaila ikusiko duzu, baina <strong>oraindik ez zara arrakastaz sartuko</strong> — normala da, <code>u22</code>-ko MySQL-k oraindik ez ditu kanpotik datozen konexioak onartzen. Hori hurrengo atalean konpontzen da.</li>
+</ol>
+<h3 id="32-u20-tik-terminalarekin-eta-zerbitzariaren-desblokeoa">3.2. "u20"-tik terminalarekin, eta zerbitzariaren desblokeoa</h3>
+<ol>
+<li><code>u20</code>-n, ireki terminal bat eta idatzi:</li>
+</ol>
+<pre><code>sudo apt-get update
+sudo apt-get install mysql-client</code></pre>
+<p>Enter sakatuz lerro bakoitzaren ondoren.</p>
+<ol start="2">
+<li>Orain joan <code>u22</code>-ra, ireki Firefox eta sartu <code>localhost/phpmyadmin</code>-en, hasi saioa <code>root</code> / <code>1617@M$$</code>-ekin.</li>
+</ol>
+<ol start="3">
+<li>phpMyAdmin-en ezkerraldeko panelean datu-baseen zerrenda bat ikusiko duzu. Egin klik <strong><code>mysql</code></strong>-ren gainean zabaltzeko eta bertan sartzeko.</li>
+</ol>
+<ol start="4">
+<li>Erdiko panelean datu-base horren taulen zerrenda agertzen da. Bilatu <strong><code>user</code></strong> izeneko taula eta egin klik bere izenaren gainean (edo bere alboko lupa "Arakatu" ikonoan).</li>
+</ol>
+<ol start="5">
+<li>Taula horren errenkadak ikusiko dituzu. Bilatu <code>Host</code> zutabea <code>localhost</code> balio duen eta <code>User</code> zutabea <code>root</code> balio duen errenkada.</li>
+</ol>
+<ol start="6">
+<li>Errenkada horretan, egin klik errenkadaren hasieran dagoen <strong>"Editatu"</strong> ikono/estekan (arkatza).</li>
+</ol>
+<ol start="7">
+<li>Zutabe guztiak dituen edizio-formulario bat irekitzen da. Bilatu <strong><code>Host</code></strong> eremua, ezabatu bere edukia (<code>localhost</code>) eta idatzi <code>%</code> (portzentaje ikurra) edozein jatorri onartzeko.</li>
+</ol>
+<ol start="8">
+<li>Egiaztatu, formulario horretan bertan, <strong><code>Plugin</code></strong> eremua (edo <strong><code>Authentication Plugin</code></strong>): <code>caching_sha2_password</code> jarri behar du. <code>mysql_native_password</code> agertzen bada, aldatu zerrenda zabalgarritik <code>caching_sha2_password</code>-era eta bete berriro pasahitz-eremua <code>1617@M$$</code>-ekin ongi gorde dadin metodo berriarekin.</li>
+</ol>
+<ol start="9">
+<li>Jaitsi formularioaren amaierara eta egin klik <strong>"Jarraitu"</strong> botoian.</li>
+</ol>
+<ol start="10">
+<li>Orain MySQL zerbitzuari berari esan behar diogu sarean ere entzun dezala. Joan <code>u22</code>-ko terminalera eta idatzi:</li>
+</ol>
+<pre><code>cd /etc/mysql
+sudo gedit my.cnf</code></pre>
+<p>sakatu Enter (<code>sudo</code>-ren pasahitza eskatuko dizu).</p>
+<ol start="11">
+<li><strong>gedit</strong> testu-editorea irekitzen da fitxategiarekin. Bilatu begiekin (edo Ctrl+F-rekin, <code>bind-address</code> idatziz) <code>bind-address</code>-ekin hasten den edozein lerro. Aurkitzen baduzu, kokatu lerro horren hasieran eta idatzi <code>#</code> ikurra justu aurretik, tarterik gabe, iruzkin bihurtzeko.</li>
+<li>Lerro hori <code>my.cnf</code>-en aurkitzen ez baduzu, itxi fitxategi hau (fitxaren "X" ikonoa, edo <code>Ctrl+W</code>) eta ireki horren ordez:</li>
+</ol>
+<pre><code>sudo gedit /etc/mysql/mysql.conf.d/mysqld.cnf</code></pre>
+<p>eta errepikatu <code>bind-address</code>-en bilaketa hor, <code>#</code>-rekin iruzkin bihurtuz aurretik jarriz.</p>
+<ol start="13">
+<li>Gorde fitxategia: gedit-en barruko <strong>"Agiria"</strong> menua → <strong>"Gorde"</strong>, edo lasterbidea <code>Ctrl+S</code>.</li>
+</ol>
+<ol start="14">
+<li>Itxi gedit eta terminalean idatzi:</li>
+</ol>
+<pre><code>sudo service mysql restart</code></pre>
+<p>sakatu Enter. Pasahitza eskatzen badu, zure sistemaren erabiltzailearena da (adibidez <code>mss2</code>), ez MySQL-koa.</p>
+<ol start="15">
+<li>Joan <code>u20</code>-ra, ireki terminal bat eta idatzi (zure <code>u22</code>-ren benetako IParekin ordezkatuz):</li>
+</ol>
+<pre><code>mysql -h 10.0.20.10 -u root -p</code></pre>
+<p>sakatu Enter, eta <code>Enter password:</code> eskatzen duenean idatzi <code>1617@M$$</code> eta sakatu Enter. Zuzenean <code>mysql&gt;</code> gonbitera sartu beharko zenuke.</p>
+<ol start="16">
+<li>Itzuli <code>u20</code>-ko nabigatzailera, 3.1 atalaren phpMyAdmin fitxara, sakatu F5 birkargatzeko, eta hasi saioa berriro <code>root</code> / <code>1617@M$$</code>-ekin. Orain bai funtzionatu beharko luke.</li>
+</ol>
+<h3 id="33-u20-tik-dbeaver-ekin">3.3. "u20"-tik DBeaver-ekin</h3>
+<ol>
+<li>Deskargatu eta instalatu DBeaver <code>u20</code>-n 2.3 atalaren 1etik 8ra pausoak zehazki errepikatuz.</li>
+<li>DBeaver-en, joan <strong>"Database" → "New Database Connection"</strong>-era, hautatu <strong>MySQL</strong>, klik <strong>"Next"</strong>-en.</li>
+<li><strong>Server Host</strong>: <code>u22</code>-ren IPa (adibidez <code>10.0.20.10</code>). <strong>Port</strong>: <code>3306</code>. <strong>Username</strong>: <code>root</code>. <strong>Password</strong>: <code>1617@M$$</code>. Markatu <strong>"Save password locally"</strong>.</li>
+<li>Klik <strong>"Test Connection..."</strong>-en; kontrolatzailea deskargatzeko eskatzen badu, klik <strong>"Download"</strong>-en. Emaitza "Connected" bada, klik <strong>"Finish"</strong>-en.</li>
+</ol>
+<h3 id="34-w10-tik-phpmyadmin-ekin">3.4. "w10"-tik phpMyAdmin-ekin</h3>
+<ol>
+<li>Piztu <code>w10</code>, ireki nabigatzailea (Firefox edo instalatuta duzun beste bat).</li>
+<li>Helbide-barran idatzi <code>http://</code> + <code>u22</code>-ren IPa + <code>/phpmyadmin</code>, adibidez <code>http://10.0.20.10/phpmyadmin</code>, eta sakatu Enter.</li>
+<li>Hasi saioa <code>root</code> / <code>1617@M$$</code>-ekin. 3.2 atalean urruneko sarbidea desblokeatu zenuenez, zuzenean sartu beharko luke.</li>
+</ol>
+<h3 id="35-w10-tik-komando-lerroarekin-cmd">3.5. "w10"-tik komando-lerroarekin (CMD)</h3>
+<ol>
+<li><code>w10</code>-n, ireki nabigatzailea eta helbide-barran idatzi <code>https://dev.mysql.com/downloads/mysql/</code> eta sakatu Enter.</li>
+<li>Orrian, bilatu <strong>"Select Operating System"</strong> zerrenda zabalgarria eta egiaztatu <strong>"Microsoft Windows"</strong> jartzen duela (ez bada, egin klik eta hautatu).</li>
+<li>Jaitsi saguaren gurpilarekin <strong>"Other Downloads"</strong> atalera.</li>
+<li>Bilatu <strong>"Windows (x86, 64-bit), ZIP Archive"</strong> dioen errenkada (ez goiko MSI instalatzaile handia) eta egin klik eskuinaldeko <strong>"Download"</strong> botoian (erabili une horretan eskuragarri dagoen bertsio berriena).</li>
+<li>Hurrengo orrian saioa hasteko edo kontu bat sortzeko eska dezake; bilatu behean testu txikian <strong>"No thanks, just start my download"</strong> esteka eta egin klik hor izena eman gabe deskargatzeko.</li>
+<li>Nabigatzaileak fitxategiarekin zer egin galdetzen duenean, hautatu <strong>"Gorde fitxategia"</strong>.</li>
+<li>Ireki Windows-en <strong>Fitxategi-esploratzailea</strong> (karpeta-ikonoa ataza-barran), joan <strong>"Deskargak"</strong> karpetara.</li>
+<li>Egin klik eskuinarekin <code>mysql-&lt;bertsioa&gt;-winx64.zip</code> fitxategian eta hautatu <strong>"Ateratu guztia..."</strong> testuinguru-menuan.</li>
+<li>Agertzen den leihoan, ezabatu proposatzen duen helmuga-bidea eta idatzi <code>C:\</code>, gero egin klik <strong>"Atera"</strong>-n.</li>
+<li>Egiaztatu <code>C:\mysql-&lt;bertsioa&gt;-winx64\</code> antzeko karpeta bat sortu dela (ireki klik bikoitzarekin ikusteko).</li>
+<li>Ireki <strong>Komando-lerroa</strong>: egin klik Windows-en bilatzeko ikonoan (lupa, Hasi botoiaren ondoan), idatzi <code>cmd</code>, eta egin klik "Símbolo del sistema"-n emaitzen artean.</li>
+<li>Agertzen den leiho beltzean, idatzi (deskargatu duzun benetako bertsiora doituz):</li>
+</ol>
+<pre><code>cd c:\mysql-8.0.44-winx64\bin</code></pre>
+<p>eta sakatu Enter.</p>
+<ol start="13">
+<li>Idatzi, <code>u22</code>-ren benetako IParekin ordezkatuz:</li>
+</ol>
+<pre><code>mysql -h 10.0.20.10 -u root -p</code></pre>
+<p>sakatu Enter, eta pasahitza eskatzen duenean idatzi <code>1617@M$$</code> eta sakatu Enter.</p>
+<ol start="14">
+<li><strong><code>MSVCP140.dll</code></strong> falta dela aipatzen duen errore bat agertzen bada, ireki nabigatzailea, bilatu "Microsoft Visual C++ Redistributable x64 download", sartu Microsoft-en orrialde ofizialean, egin klik <strong>"Download"</strong>-en X64 bertsiorako, exekutatu deskargatutako instalatzailea klik bikoitzarekin, sakatu <strong>"Install"</strong>, itxaron amaitu arte, eta errepikatu 13. pausoa.</li>
+</ol>
+<ol start="15">
+<li>Horren ordez <code>ERROR 2059 (HY000): Authentication plugin 'mysql_native_password' cannot be loaded</code> agertzen bada, deskargatu duzun bezeroa bertsio berri bat delako da, plugin hori jada ez baitakar. Joan <code>u22</code>-ra, sartu <code>sudo mysql -u root -p</code>-rekin, eta exekutatu:</li>
+</ol>
+<pre><code>ALTER USER 'root'@'%' IDENTIFIED WITH caching_sha2_password BY '1617@M$$';
+FLUSH PRIVILEGES;</code></pre>
+<p>Itzuli <code>w10</code>-ra eta errepikatu 13. pausoa; ongi konektatu beharko luke.</p>
+<h3 id="36-w10-tik-heidisql-ekin">3.6. "w10"-tik HeidiSQL-ekin</h3>
+<ol>
+<li><code>w10</code>-n, ireki nabigatzailea eta joan <code>https://www.heidisql.com/download.php</code>-ra.</li>
+<li>Bilatu <strong>"Installer, 32/64 bit combined"</strong> esteka eta egin klik gainean deskargatzeko (edo "OPEN"/"Download"-en dagokion errenkadan).</li>
+<li>Amaitzen denean, egin klik bikoitza deskargatutako fitxategian ("Deskargak" karpetan edo nabigatzailearen deskarga-abisu beretik).</li>
+<li>Instalazio-morroian, egin klik <strong>"I Agree"</strong>-n, gero <strong>"Next"</strong> hainbat aldiz lehenetsitako aukerak utziz, eta azkenik <strong>"Install"</strong>. Amaitzean, klik <strong>"Finish"</strong>-en.</li>
+<li>HeidiSQL automatikoki irekitzen da (edo ireki Hasi menutik "HeidiSQL" bilatuz). <strong>"Sesioa"</strong> leiho bat agertzen da.</li>
+<li>Bete eskuineko eremuak:<ul><li><strong>Sarearen mota</strong>: zabaldu eta hautatu <code>MariaDB or MySQL (TCP/IP)</code>.</li><li><strong>Ostalari-izena / IPa</strong>: idatzi <code>u22</code>-ren IPa, adibidez <code>10.0.20.10</code>.</li><li><strong>Erabiltzailea</strong>: <code>root</code>.</li><li><strong>Pasahitza</strong>: <code>1617@M$$</code>.</li><li><strong>Ataka</strong>: <code>3306</code>.</li></ul></li>
+<li>Egin klik <strong>"Gorde"</strong> botoian ezkerrean behean konexio hau gogoratuta gera dadin.</li>
+<li>Egin klik <strong>"Ireki"</strong> botoian konektatzeko. Ezkerraldeko panelean <code>u22</code>-ren datu-baseak ikusi beharko zenituzke: <code>information_schema</code>, <code>mysql</code>, <code>performance_schema</code>, <code>sys</code>, etab.</li>
+</ol>
+<hr />
+<h2 id="lan-ordenaren-laburpena">Lan-ordenaren laburpena</h2>
+<ol>
+<li>Sortu <code>LabBD</code> NAT Sarea VirtualBox-en (Fitxategia → Hobespenak/Tresnak → Sarea → NAT Sareak → "+") eta konektatu hiru makinen 1. Egokitzailea harekin.</li>
+<li>Sortu eta instalatu <code>u22</code> (Ubuntu 22.04.4 Desktop) eta instalatu bere Guest Additions.</li>
+<li>Sortu eta instalatu <code>u20</code> (Ubuntu 20.04.6 Desktop) eta <code>w10</code> (Windows 10 Pro) <code>bezeroak_sarekoak</code> taldearen barruan, bere Guest Additions-ekin.</li>
+<li><code>u22</code>-n: instalatu MySQL 8, phpMyAdmin eta DBeaver, konexioa lokalean probatuz.</li>
+<li>Desblokeatu <code>root</code> erabiltzailea urruneko sarbiderako (<code>mysql.user</code> taula + <code>bind-address</code> + zerbitzuaren berrabiarazketa).</li>
+<li><code>u20</code>-tik: phpMyAdmin nabigatzailetik, terminala <code>mysql-client</code>-ekin, eta DBeaver.</li>
+<li><code>w10</code>-tik: phpMyAdmin nabigatzailetik, CMD zip-ean deskargatutako MySQL bezeroarekin, eta HeidiSQL.</li>
+</ol>
+<p>Ez ahaztu gertakari garrantzitsu bakoitzean pantaila-argazkiak hartzea eta <code>db1_as</code> karpeta batean gordetzea, <code>db1as_1</code>, <code>db1as_2</code> eta abar zenbakituta, ondoren ikastaroaren plataformara igotzeko.</p>
+  </main>
+</div>
+
+<footer class="hb-foot">
+  <img src="logoak.png" alt="AENOR ER-1764/2001 eta IQNet ziurtagiriak · Harrobia Lanbide Heziketako Ikastola Integratua" width="867" height="97">
+  <p><strong>Harrobia Ikastola</strong> · Lanbide Heziketako Ikastola Integratua · Kantera plaza, 4 · Bilbo</p>
+</footer>
+
+<a href="#top" class="top-link" title="Gora itzuli" aria-label="Gora itzuli"><span class="hb-kubo"></span></a>
+
+</body>
+</html>

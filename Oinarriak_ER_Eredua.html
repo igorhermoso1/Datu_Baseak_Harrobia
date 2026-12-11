@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="eu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entitate-Erlazio Ereduaren Oinarriak</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Karla:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#E2001A; --red-dark:#B4000F;
+  --blue:#4FB6E0; --blue-dark:#1D8FBF; --blue-pale:#EAF7FC;
+  --ink:#1C2226; --paper:#FFFFFF; --stone:#F2FAFD; --line:#CDEAF3; --graphite:#55565B;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Karla',sans-serif;line-height:1.6;font-size:16px}
+header{background:#fff;border-bottom:4px solid var(--red);padding:26px 32px;position:sticky;top:0;z-index:10;box-shadow:0 2px 10px rgba(29,143,191,.08)}
+header h1{font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;font-size:26px;margin:0;letter-spacing:.01em}
+header p{margin:4px 0 0;color:var(--blue-dark);font-size:13.5px;font-weight:500}
+header img.flotante{position: absolute; top:0; right:0;z-index: 999; width: 18%; height: 69%; margin-top: 2%; margin-right: 4%;}
+main{max-width:880px;margin:0 auto;padding:40px 28px 100px}
+h2{font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;font-size:24px;border-bottom:3px solid var(--blue);padding-bottom:10px;margin:56px 0 18px}
+h2:first-child{margin-top:0}
+h2::before{content:"";display:inline-block;width:12px;height:12px;background:var(--red);margin-right:10px;transform:rotate(45deg);vertical-align:middle}
+h3{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:19px;color:var(--blue-dark);border-left:4px solid var(--red);padding-left:12px;margin:32px 0 10px}
+p{margin:0 0 14px;color:#2A2A2C}
+.card{background:var(--stone);border:1px solid var(--line);border-radius:4px;padding:20px 22px;margin:18px 0}
+.golden{background:#fff;border:2px solid var(--red);border-radius:4px;padding:18px 22px;margin:18px 0}
+.golden strong{color:var(--red-dark)}
+code{font-family:'JetBrains Mono',monospace;background:var(--blue-pale);color:var(--red-dark);padding:2px 6px;border-radius:3px;font-size:.88em}
+pre{background:#14222B;color:#E7F3F8;padding:16px 18px;border-left:4px solid var(--blue);border-radius:4px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:13.5px;margin:14px 0}
+svg{display:block;margin:20px auto;max-width:100%;height:auto}
+.entity{fill:#fff;stroke:var(--ink);stroke-width:2}
+.entity-weak{fill:#fff;stroke:var(--ink);stroke-width:2}
+.rel{fill:var(--blue-pale);stroke:var(--blue-dark);stroke-width:2}
+.lbl{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;fill:var(--ink);text-anchor:middle}
+.lbl-small{font-family:'Karla',sans-serif;font-size:11.5px;fill:var(--graphite);text-anchor:middle}
+.card-num{font-family:'JetBrains Mono',monospace;font-size:13px;fill:var(--red-dark);font-weight:600;text-anchor:middle}
+.line{stroke:var(--ink);stroke-width:2}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+th{background:var(--blue-dark);color:#fff;font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;font-size:12.5px;letter-spacing:.03em}
+.note{background:var(--blue-pale);border-left:4px solid var(--blue-dark);border-radius:4px;padding:12px 16px;font-size:14.5px;color:#2c3c44;margin:14px 0}
+pre u{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:3px;color:#fff;font-weight:600}
+</style>
+<link rel="icon" type="image/png" href="irudiak/kuboa.png">
+<link rel="stylesheet" href="harrobia.css">
+<script src="harrobia.js" defer></script>
+</head>
+<body>
+
+<header class="hb-bar" id="top">
+  <a class="hb-logo" href="index.html" title="Hasiera"><img src="irudiak/harrobia-logo.jpg" alt="Harrobia Lanbide Heziketako Ikastola Integratua" width="577" height="280"></a>
+  <nav class="hb-nav" aria-label="Gidak">
+    <a href="index.html">Hasiera</a>
+    <a href="Gida_DB1_AS_Harrobia_EU.html">DB1 · Ubuntu</a>
+    <a href="Gida_DB3_AS_Harrobia_EU.html">DB3 · Windows Server</a>
+    <a href="Oinarriak_ER_Eredua.html" aria-current="page">E-R eredua</a>
+    <a href="SQL_Gida_DDL_DML.html">SQL · DDL/DML</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="eyebrow">Datu-baseen diseinua</div>
+  <h1>Entitate-Erlazio ereduaren oinarriak</h1>
+  <p class="lede">Kardinalitatea, entitate ahulak, hirunako eta errekurtsiboak diren erlazioak, eta forma normalak adibideekin · ariketari heldu baino lehen</p>
+</div>
+
+<div class="layout">
+<nav aria-label="Aurkibidea">
+  <button type="button" class="toc-label">Aurkibidea</button>
+  <ul>
+    <li><a href="#a1">1. Entitatea eta atributuak</a></li>
+    <li><a href="#a2">2. Kardinalitatearen urrezko araua</a></li>
+    <li><a href="#a3">3. Entitate ahula</a></li>
+    <li><a href="#a4">4. Hirunako erlazioa</a></li>
+    <li><a href="#a5">5. Erlazio errekurtsiboa (islatzailea)</a></li>
+    <li><a href="#a6">6. Adibide integratzailea — institutu txiki bat</a></li>
+    <li><a href="#a7">7. Eraldaketarako txuleta azkarra</a></li>
+    <li><a href="#a8">8. Lehen, bigarren eta hirugarren forma normala, adibideekin</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<h2 id="a1">1. Entitatea eta atributuak</h2>
+<p>Entitate bat laukizuzen bat da; bere atributuak obalo itxurakoak dira, entitatetik zintzilik. Identifikatzaile-atributua (etorkizuneko gako nagusia) azpimarratu egiten da.</p>
+<svg viewBox="0 0 500 160">
+  <rect class="entity" x="190" y="60" width="120" height="45" rx="3"/>
+  <text class="lbl" x="250" y="87">IKASLEA</text>
+  <line class="line" x1="250" y1="60" x2="150" y2="25"/>
+  <ellipse cx="120" cy="22" rx="45" ry="18" fill="#fff" stroke="#55565B" stroke-width="1.5"/>
+  <text class="lbl-small" x="120" y="26" text-decoration="underline">nan</text>
+  <line class="line" x1="250" y1="60" x2="250" y2="25"/>
+  <ellipse cx="250" cy="22" rx="45" ry="18" fill="#fff" stroke="#55565B" stroke-width="1.5"/>
+  <text class="lbl-small" x="250" y="26">izena</text>
+  <line class="line" x1="250" y1="60" x2="380" y2="25"/>
+  <ellipse cx="380" cy="22" rx="55" ry="18" fill="#fff" stroke="#55565B" stroke-width="1.5"/>
+  <text class="lbl-small" x="380" y="26">jaiotze_data</text>
+  <line class="line" x1="250" y1="105" x2="250" y2="140"/>
+  <ellipse cx="250" cy="140" rx="35" ry="16" fill="#EAF7FC" stroke="#1D8FBF" stroke-width="1.5" stroke-dasharray="2,2"/>
+  <text class="lbl-small" x="250" y="144">adina</text>
+  <text class="lbl-small" x="330" y="144" font-style="italic">(eratorria)</text>
+</svg>
+
+<h2 id="a2">2. Kardinalitatearen urrezko araua</h2>
+<p>Hemen egiten du huts ia denak inoiz, beraz metodo mekaniko bat finkatuko dugu, intuizioaren mende ez dagoena: <strong>jarri nahi duzun zenbaki bakoitzeko, sortzen duen galdera zuzen bakarra dago, eta galdera horrek beti zenbakia itsatsita dagoen entitatearen kontrakoarekin hasten da.</strong></p>
+
+<div class="golden"><strong>Formula:</strong> <em>X</em> entitatearen ondoan idatzitako zenbakia galdera honen erantzuna da: "BESTE entitatearen instantzia BAT hartuta, zenbat <em>X</em>-rekin erlazionatzen da?"</div>
+
+<svg viewBox="0 0 560 150">
+  <rect class="entity" x="20" y="55" width="140" height="46" rx="3"/>
+  <text class="lbl" x="90" y="83">IRAKASLEA</text>
+  <polygon class="rel" points="280,78 340,45 400,78 340,111"/>
+  <text class="lbl-small" x="340" y="82">ematen du</text>
+  <rect class="entity" x="420" y="55" width="140" height="46" rx="3"/>
+  <text class="lbl" x="490" y="83">IRAKASGAIA</text>
+  <line class="line" x1="160" y1="78" x2="280" y2="78"/>
+  <text class="card-num" x="195" y="70">1</text>
+  <line class="line" x1="400" y1="78" x2="420" y2="78"/>
+  <text class="card-num" x="410" y="70">N</text>
+</svg>
+
+<p>Kalkulatuko ditugu marrazki honetako bi zenbakiak, banan-banan, pausorik saltatu gabe:</p>
+<table>
+<tr><th>Kalkulatu beharreko zenbakia</th><th>Nori dago itsatsita</th><th>Formulatu beharreko galdera (BESTE entitatearekin hasten da)</th><th>Erantzuna</th></tr>
+<tr><td><strong>N</strong></td><td>IRAKASGAIA</td><td>"IRAKASLE batek, zenbat IRAKASGAI ematen ditu?"</td><td>hainbat → <strong>N</strong></td></tr>
+<tr><td><strong>1</strong></td><td>IRAKASLEA</td><td>"IRAKASGAI batek, zenbat IRAKASLEK ematen dute?"</td><td>bakar batek → <strong>1</strong></td></tr>
+</table>
+<p class="note">Erraz nahasten da, "irakasle batek hainbat irakasgai ematen ditu" esaldiak irakasleaz hitz egiten ari dela dirudielako, baina benetan IRAKASGAIAK zenbatzen ari da (irakasle horrek zenbat dituen) — horregatik bere erantzuna (N) IRAKASGAIA-ren ondoan idazten da, ez IRAKASLEA-ren ondoan. Galderaren hasieran agertzen den entitateak inoiz ez du jasotzen zenbakia; jasotzen duena azkenean galdetuta agertzen dena da ("zenbat...?"). Azken irakurketa, marraztuta dagoen bezala: <strong>IRAKASLEA : IRAKASGAIA = 1 : N</strong>.</p>
+
+<h3>1:1 — kasurik ohikoena ez dena</h3>
+<svg viewBox="0 0 560 150">
+  <rect class="entity" x="20" y="55" width="140" height="46" rx="3"/>
+  <text class="lbl" x="90" y="83">HERRIALDEA</text>
+  <polygon class="rel" points="280,78 340,45 400,78 340,111"/>
+  <text class="lbl-small" x="340" y="82">du</text>
+  <rect class="entity" x="420" y="55" width="140" height="46" rx="3"/>
+  <text class="lbl" x="490" y="83">HIRIBURUA</text>
+  <line class="line" x1="160" y1="78" x2="280" y2="78"/>
+  <text class="card-num" x="195" y="70">1</text>
+  <line class="line" x1="400" y1="78" x2="420" y2="78"/>
+  <text class="card-num" x="410" y="70">1</text>
+</svg>
+<table>
+<tr><th>Kalkulatu beharreko zenbakia</th><th>Nori dago itsatsita</th><th>Formulatu beharreko galdera (BESTE entitatearekin hasten da)</th><th>Erantzuna</th></tr>
+<tr><td><strong>1</strong></td><td>HIRIBURUA</td><td>"HERRIALDE batek, zenbat HIRIBURU ditu?"</td><td>bakar bat → <strong>1</strong></td></tr>
+<tr><td><strong>1</strong></td><td>HERRIALDEA</td><td>"HIRIBURU bat, zenbat HERRIALDEREN da?"</td><td>bakarrarena → <strong>1</strong></td></tr>
+</table>
+<p>Hemen bi erantzunak bat datoz (1 eta 1), baina bakoitzera iristeko metodoa aurreko taulakoa berbera da. Eraldatzean, kanpo-gakoa bi tauletako edozeinetan jar daiteke — normalean parte-hartze beti-derrigorrezkoa duenean (hemen, HIRIBURUA ez da existitzen HERRIALDE bat gabe, beraz FK HIRIBURUAN doa):</p>
+<pre>HERRIALDEA (herrialde_kod, izena)
+HIRIBURUA (hiriburu_kod, izena, herrialdea*)</pre>
+
+<h3>N:M — bi erantzunak "hainbat" ateratzen direnean</h3>
+<svg viewBox="0 0 560 150">
+  <rect class="entity" x="20" y="55" width="140" height="46" rx="3"/>
+  <text class="lbl" x="90" y="83">IKASLEA</text>
+  <polygon class="rel" points="280,78 340,45 400,78 340,111"/>
+  <text class="lbl-small" x="340" y="82">matrikulatu</text>
+  <rect class="entity" x="420" y="55" width="140" height="46" rx="3"/>
+  <text class="lbl" x="490" y="83">IRAKASGAIA</text>
+  <line class="line" x1="160" y1="78" x2="280" y2="78"/>
+  <text class="card-num" x="195" y="70">N</text>
+  <line class="line" x1="400" y1="78" x2="420" y2="78"/>
+  <text class="card-num" x="410" y="70">M</text>
+</svg>
+<table>
+<tr><th>Kalkulatu beharreko zenbakia</th><th>Nori dago itsatsita</th><th>Formulatu beharreko galdera (BESTE entitatearekin hasten da)</th><th>Erantzuna</th></tr>
+<tr><td><strong>N</strong></td><td>IKASLEA</td><td>"IRAKASGAI batek, zenbat IKASLE ditu matrikulatuta?"</td><td>hainbat → <strong>N</strong></td></tr>
+<tr><td><strong>M</strong></td><td>IRAKASGAIA</td><td>"IKASLE batek, zenbat IRAKASGAITAN matrikulatzen da?"</td><td>hainbatetan → <strong>M</strong></td></tr>
+</table>
+<p>N:M erlazio bat <strong>beti</strong> bihurtzen da taula berri bat eredu erlazionalera pasatzean (ezin da konpondu FK bat jatorrizko bi tauletako edozeinetan sartuz, alde bakoitzak bestearen "asko" baititu):</p>
+<pre>MATRIKULA (<u>ikaslea*, irakasgaia*</u>, ikasturtea, nota)</pre>
+<p class="note"><code>ikaslea*</code> + <code>irakasgaia*</code> (azpimarratuta) elkarrekin osatzen dute <code>MATRIKULA</code>-ren gako nagusi konposatua.</p>
+
+<h2 id="a3">3. Entitate ahula</h2>
+<p>Ez du berezko nortasunik bere entitate indartsurik gabe. Ertz bikoitzarekin marrazten da. Adibidea: fakturaren lerro bat ez da existitzen faktura gabe.</p>
+<svg viewBox="0 0 560 150">
+  <rect class="entity" x="20" y="55" width="140" height="46" rx="3"/>
+  <text class="lbl" x="90" y="83">FAKTURA</text>
+  <polygon class="rel" points="270,78 330,45 390,78 330,111"/>
+  <text class="lbl-small" x="330" y="82">dauka</text>
+  <rect class="entity-weak" x="420" y="50" width="140" height="56" rx="2"/>
+  <rect class="entity-weak" x="426" y="56" width="128" height="44" rx="2" fill="none" stroke="#1C2226" stroke-width="1.3"/>
+  <text class="lbl" x="490" y="83">FAKT_LERROA</text>
+  <line class="line" x1="160" y1="78" x2="270" y2="78"/>
+  <text class="card-num" x="195" y="70">N</text>
+  <line class="line" x1="390" y1="78" x2="420" y2="78"/>
+  <text class="card-num" x="405" y="70">1</text>
+</svg>
+<pre>FAKTURA (faktura_zk, data, bezeroa*)
+FAKT_LERROA (<u>faktura_zk*, lerro_zk</u>, produktua*, kopurua)</pre>
+<p class="note"><code>faktura_zk*</code> + <code>lerro_zk</code> (azpimarratuta) osatzen dute gako nagusia: entitate indartsuaren FK gehi diskriminatzaile partzial bat.</p>
+<p class="note">Praktika profesionalean baliozko beste aukera bat: identifikatzaile artifizial bat sortzea (<code>lerro_id</code> autonumerikoa) gako konposatuaren ordez. Diseinu-ariketa hutsean konposatua eskatu ohi da, existentzia-mendekotasuna ulertzen duzula erakusten baitu.</p>
+
+<h2 id="a4">4. Hirunako erlazioa</h2>
+<p>Hiru entitate erlazio bakar batean. Ezin da bi binariotan zatitu informazioa galdu gabe.</p>
+<svg viewBox="0 0 560 260">
+  <rect class="entity" x="20" y="20" width="140" height="46" rx="3"/>
+  <text class="lbl" x="90" y="48">HORNITZAILEA</text>
+  <rect class="entity" x="420" y="20" width="140" height="46" rx="3"/>
+  <text class="lbl" x="490" y="48">BEZEROA</text>
+  <rect class="entity" x="220" y="200" width="140" height="46" rx="3"/>
+  <text class="lbl" x="290" y="228">PRODUKTUA</text>
+  <polygon class="rel" points="290,90 340,130 290,170 240,130"/>
+  <text class="lbl-small" x="290" y="134">hornikuntza</text>
+  <line class="line" x1="160" y1="55" x2="270" y2="115"/>
+  <text class="card-num" x="200" y="80">N</text>
+  <line class="line" x1="420" y1="55" x2="310" y2="115"/>
+  <text class="card-num" x="380" y="80">M</text>
+  <line class="line" x1="290" y1="170" x2="290" y2="200"/>
+  <text class="card-num" x="305" y="188">P</text>
+</svg>
+<p><strong>Taula berri bakar batean</strong> bihurtzen da, hiru kanpo-gakoek gako nagusia osatuz (baldin eta mendekotasun funtzional gehigarri batek PKren zutabe kopurua murrizten ez badu):</p>
+<pre>HORNIKUNTZA (hornitzailea*, produktua*, bezeroa*, kopurua, data)</pre>
+
+<h2 id="a5">5. Erlazio errekurtsiboa (islatzailea)</h2>
+<p>Entitate bat bere buruarekin erlazionatzen da. Alde bakoitzeko rola izendatu behar da, nor den nor jakiteko.</p>
+<svg viewBox="0 0 400 180">
+  <rect class="entity" x="130" y="30" width="140" height="46" rx="3"/>
+  <text class="lbl" x="200" y="58">LANGILEA</text>
+  <path d="M 130 45 C 40 45, 40 130, 130 105" fill="none" stroke="#1C2226" stroke-width="2"/>
+  <text class="lbl-small" x="50" y="60">nagusia</text>
+  <text class="card-num" x="60" y="80">1</text>
+  <path d="M 270 45 C 360 45, 360 130, 270 105" fill="none" stroke="#1C2226" stroke-width="2"/>
+  <text class="lbl-small" x="352" y="60">mendekoa</text>
+  <text class="card-num" x="342" y="80">N</text>
+  <text class="lbl-small" x="200" y="150">gainbegiratzen du</text>
+</svg>
+<pre>LANGILEA (nan, izena, <u>nagusiaren_nan</u>*)</pre>
+<p class="note"><code>nagusiaren_nan</code> (azpimarratuta) taula honen <code>nan</code> atributu berera zuzentzen duen kanpo-gakoa da.</p>
+
+<h2 id="a6">6. Adibide integratzailea — institutu txiki bat</h2>
+<p>Bost entitate, aurrekoa guztia konbinatuz: 1:N, N:M, entitate ahula eta erlazio errekurtsiboa.</p>
+<div class="card">
+<ul style="margin:0;padding-left:20px">
+<li><strong>SAILA</strong> (1) — du — <strong>IRAKASLEA</strong> (N)</li>
+<li><strong>IRAKASLEA</strong> — zuzentzen du — <strong>IRAKASLEA</strong> (errekurtsiboa: sailburua)</li>
+<li><strong>IRAKASLEA</strong> (1) — ematen du — <strong>IRAKASGAIA</strong> (N)</li>
+<li><strong>IKASLEA</strong> (N) — matrikulatu — <strong>IRAKASGAIA</strong> (M), <code>nota</code> atributuarekin</li>
+<li><strong>DEIALDIA</strong> MATRIKULA-ren entitate ahula da (matrikula bakoitzak hainbat saiakera izan ditzake: ekaina, iraila...)</li>
+</ul>
+</div>
+<pre>SAILA (sail_kod, izena)
+IRAKASLEA (nan, izena, saila*, nagusiaren_nan*)
+IRAKASGAIA (irak_kod, izena, irakaslea*)
+IKASLEA (nan, izena)
+MATRIKULA (ikaslea*, irakasgaia*)
+DEIALDIA (<u>ikaslea*, irakasgaia*, deialdi_zk</u>, nota, data)</pre>
+<p class="note"><code>ikaslea*</code> + <code>irakasgaia*</code> + <code>deialdi_zk</code> (azpimarratuta) osatzen dute gako nagusia: MATRIKULA-ren FK konposatua gehi berezko diskriminatzaile bat.</p>
+
+<h2 id="a7">7. Eraldaketarako txuleta azkarra</h2>
+<table>
+<tr><th>E-R elementua</th><th>Nola bihurtzen den taula</th></tr>
+<tr><td>Entitate indartsua</td><td>Taula bat; bere identifikatzailea PK bihurtzen da</td></tr>
+<tr><td>Entitate ahula</td><td>Taula, PK = indartsuaren PK (FK) + diskriminatzaile partziala</td></tr>
+<tr><td>1:1 erlazioa</td><td>FK bi tauletako edozeinetan (hobe parte-hartze derrigorrezkoa duenean)</td></tr>
+<tr><td>1:N erlazioa</td><td>FK <strong>N</strong> aldeko taulan, 1 aldera zuzenduz</td></tr>
+<tr><td>N:M erlazioa</td><td>Taula berria; PK = bi entitateen FK-en konbinazioa</td></tr>
+<tr><td>Hirunako erlazioa</td><td>Taula berria; PK = hiru FK-en konbinazioa</td></tr>
+<tr><td>Erlazio errekurtsiboa</td><td>FK taula berean, rol-izenarekin</td></tr>
+<tr><td>Atributu multibaluatua</td><td>Beste taula berri bat, FK jabearen entitatera + balioa</td></tr>
+</table>
+
+<h2 id="a8">8. Lehen, bigarren eta hirugarren forma normala, adibideekin</h2>
+<p>Hiru arauak askoz hobeto ulertzen dira gaizki diseinatutako taula bat eta ondoan zuzendutako bertsioa ikusita. Denda bateko eskaera batekin egingo dugu, urratsez urrats, forma normal bakoitzean arazo desberdin bat konponduz.</p>
+
+<h3>8.1. Lehen Forma Normala (1FN)</h3>
+<div class="card"><strong>Araua:</strong> zutabe bakoitzak balio atomiko bakarra izan behar du. Ez zerrendarik, ez hainbat datu gelaxka berean komaz bereizita.</div>
+
+<p>Abiapuntuko taula, normalizatu gabe:</p>
+<table>
+<tr><th>eskaera_zk</th><th>bezeroa</th><th>produktuak</th></tr>
+<tr><td>1001</td><td>Ane Perez</td><td>teklatua, sagua, monitorea</td></tr>
+<tr><td>1002</td><td>Jon Etxeberria</td><td>monitorea</td></tr>
+</table>
+<p><code>produktuak</code> zutabeak 1FN hausten du: lehen errenkadan hiru balio gordetzen ditu aldi berean. Horrek eragozten du, adibidez, "monitorea" zenbat unitate saldu diren guztira zenbatzea testua eskuz zatitu gabe.</p>
+
+<p><strong>Zuzenketa:</strong> eskaera bakoitzeko produktu bakoitzeko errenkada bat ateratzen da, taula berri batean:</p>
+<pre>ESKAERA (eskaera_zk, bezeroa)
+ESKAERA_LERROA (eskaera_zk*, produktua, kopurua)</pre>
+<table>
+<tr><th>eskaera_zk</th><th>produktua</th><th>kopurua</th></tr>
+<tr><td>1001</td><td>teklatua</td><td>1</td></tr>
+<tr><td>1001</td><td>sagua</td><td>1</td></tr>
+<tr><td>1001</td><td>monitorea</td><td>1</td></tr>
+<tr><td>1002</td><td>monitorea</td><td>1</td></tr>
+</table>
+<p class="note">Hau 3. atalko FAKTURA / FAKT_LERROA entitate ahularen eredu bera da, zehatz-mehatz: atributu multibaluatu bat beti bukatzen da bere taula propioan.</p>
+
+<h3>8.2. Bigarren Forma Normala (2FN)</h3>
+<div class="card"><strong>Araua:</strong> 1FN betetzeaz gain, gakoa ez den atributu orok gako nagusi <em>osoaren</em> mende egon behar du, ez zati baten mende bakarrik. Arau hau egiaztatzeak zentzua du gako nagusia hainbat zutabek osatzen dutenean bakarrik.</div>
+
+<p><code>ESKAERA_LERROA</code>-ra itzuliz, imajina dezagun produktuaren izena eta prezioa ere errenkada berean gordetzen dituela:</p>
+<table>
+<tr><th>eskaera_zk</th><th>prod_kod</th><th>prod_izena</th><th>prezioa</th><th>kopurua</th></tr>
+<tr><td>1001</td><td>P01</td><td>Teklatu mekanikoa</td><td>45.00</td><td>1</td></tr>
+<tr><td>1001</td><td>P02</td><td>Sagu optikoa</td><td>15.00</td><td>1</td></tr>
+<tr><td>1002</td><td>P03</td><td>24" monitorea</td><td>180.00</td><td>1</td></tr>
+</table>
+<p>Taula honen gako nagusia <code>(eskaera_zk, prod_kod)</code> konbinazioa da. Baina <code>prod_izena</code> eta <code>prezioa</code> ez daude konbinazio horren osotasunaren mende: <code>prod_kod</code>-en mende daude bakarrik ("P01"-en izena eta prezioa berdinak dira agertzen den edozein eskaeratan). Hori mendekotasun partziala da, eta 2FN hausten du. Gainera arazo erreal bat sortzen du: teklatuaren prezioa aldatzen bada, errenkada guztietan eguneratu behar da, eta erraz gera daiteke bat eguneratu gabe.</p>
+
+<p><strong>Zuzenketa:</strong> <code>prod_kod</code>-en mende bakarrik dagoena bere taula propiora ateratzen da:</p>
+<pre>PRODUKTUA (prod_kod, prod_izena, prezioa)
+ESKAERA_LERROA (eskaera_zk*, prod_kod*, kopurua)</pre>
+<table>
+<tr><th>prod_kod</th><th>prod_izena</th><th>prezioa</th></tr>
+<tr><td>P01</td><td>Teklatu mekanikoa</td><td>45.00</td></tr>
+<tr><td>P02</td><td>Sagu optikoa</td><td>15.00</td></tr>
+<tr><td>P03</td><td>24" monitorea</td><td>180.00</td></tr>
+</table>
+<p>Orain teklatuaren prezioa toki bakarrean gordetzen da, eta <code>ESKAERA_LERROA</code>-k benetan eskaera+produktu bikotearen mende dagoena bakarrik dauka: kopurua.</p>
+
+<h3>8.3. Hirugarren Forma Normala (3FN)</h3>
+<div class="card"><strong>Araua:</strong> 2FN betetzeaz gain, gakoa ez den atributu batek ezin du gakoa ez den beste atributu baten mende egon. Ez "katean" dagoen mendekotasunik.</div>
+
+<p><code>ESKAERA</code>-ra itzuliz, imajina dezagun bezeroaren datuak ere errenkada berean gordetzen dituela:</p>
+<table>
+<tr><th>eskaera_zk</th><th>bezero_nan</th><th>bezero_izena</th><th>bezero_hiria</th></tr>
+<tr><td>1001</td><td>12345678A</td><td>Ane Perez</td><td>Bilbo</td></tr>
+<tr><td>1002</td><td>87654321B</td><td>Jon Etxeberria</td><td>Donostia</td></tr>
+</table>
+<p>Gako nagusia <code>eskaera_zk</code> da. Baina <code>bezero_izena</code> eta <code>bezero_hiria</code> ez daude zuzenean eskaeraren mende: <code>bezero_nan</code>-en mende daude, eta hori bera eskaeraren mende dago. Mendekotasun iragankorra da (eskaera → bezero_nan → izena/hiria), eta 3FN hausten du. Sintoma lehengoaren bera da: Ane Perez beste hiri batera aldatzen bada, bere eskaera guztietan zuzendu behar da.</p>
+
+<p><strong>Zuzenketa:</strong> bezeroa bere taula propiora bereizten da:</p>
+<pre>BEZEROA (nan, izena, hiria)
+ESKAERA (eskaera_zk, bezeroa*)</pre>
+<table>
+<tr><th>nan</th><th>izena</th><th>hiria</th></tr>
+<tr><td>12345678A</td><td>Ane Perez</td><td>Bilbo</td></tr>
+<tr><td>87654321B</td><td>Jon Etxeberria</td><td>Donostia</td></tr>
+</table>
+<p><code>ESKAERA</code>-n <code>eskaera_zk</code>-ren zuzeneko mende dagoena bakarrik geratzen da: nork egin duen (bezeroarenganako erreferentzia bat), ez bere datu osoak.</p>
+
+<h3>8.4. Eskema osoa, jada 3FN-n</h3>
+<p>Hiru zuzenketak elkartuz, dendako eskaera honela geratzen da:</p>
+<pre>BEZEROA (nan, izena, hiria)
+ESKAERA (eskaera_zk, bezeroa*)
+PRODUKTUA (prod_kod, prod_izena, prezioa)
+ESKAERA_LERROA (eskaera_zk*, prod_kod*, kopurua)</pre>
+<p class="note">Erreparatu ereduari: normalizazio-arazo bat detektatzen den bakoitzean, soluzioa beti eragiketa bera da — zati arazotsua taula berri batera atera eta kanpo-gako bat utzi haren lekuan. 7. ataleko eraldaketen mekanika bera da. Horregatik, E-R diseinua hasieratik ondo egiten denean (entitate bakoitzeko taula bat, kanpo-gakoak benetako erlazioa dagoen tokian bakarrik), hiru arau hauek beren kabuz betetzen dira ia beti, azkenean pauso bereizi gisa aplikatu behar izan gabe.</p>
+
+</main>
+</div>
+
+<footer class="hb-foot">
+  <img src="logoak.png" alt="AENOR ER-1764/2001 eta IQNet ziurtagiriak · Harrobia Lanbide Heziketako Ikastola Integratua" width="867" height="97">
+  <p><strong>Harrobia Ikastola</strong> · Lanbide Heziketako Ikastola Integratua · Kantera plaza, 4 · Bilbo</p>
+</footer>
+
+<a href="#top" class="top-link" title="Gora itzuli" aria-label="Gora itzuli"><span class="hb-kubo"></span></a>
+</body>
+</html>

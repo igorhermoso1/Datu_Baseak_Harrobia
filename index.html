@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="eu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Datu-baseak · Gidak · Harrobia Ikastola</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+body { margin: 0; font-family: 'Karla', sans-serif; line-height: 1.6; font-size: 16.5px; }
+.hb-home { display: flex; align-items: center; gap: 36px; }
+.hb-home .hb-kubo { width: 150px; height: 150px; flex-shrink: 0; }
+.hb-gidak { max-width: 1180px; margin: 0 auto; padding: 8px 40px 40px; }
+.hb-gidak h2 { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; text-transform: uppercase; font-size: 22px; color: var(--navy); margin: 34px 0 14px; display: flex; align-items: center; }
+.hb-gidak h2::before { content: ""; display: inline-block; }
+.hb-txartelak { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+.hb-txartela {
+  display: flex; gap: 16px; align-items: flex-start; text-decoration: none; color: var(--ink);
+  background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--sky); border-radius: 4px;
+  padding: 20px 22px; transition: border-color .15s, box-shadow .15s, transform .15s;
+}
+.hb-txartela:hover, .hb-txartela:focus-visible { border-top-color: var(--red); box-shadow: 0 8px 24px rgba(0, 48, 130, .12); transform: translateY(-2px); }
+.hb-txartela .hb-kubo { width: 52px; height: 52px; flex-shrink: 0; }
+.hb-txartela .kodea { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--red); }
+.hb-txartela h3 { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 21px; line-height: 1.15; color: var(--navy); margin: 2px 0 6px; }
+.hb-txartela p { margin: 0; font-size: 14.5px; color: #3A4660; }
+@media (max-width: 900px) {
+  .hb-home { flex-direction: column-reverse; align-items: flex-start; gap: 12px; }
+  .hb-home .hb-kubo { width: 96px; height: 96px; }
+  .hb-gidak { padding: 0 20px 32px; }
+}
+</style>
+<link rel="icon" type="image/png" href="irudiak/kuboa.png">
+<link rel="stylesheet" href="harrobia.css">
+</head>
+<body>
+
+<header class="hb-bar" id="top">
+  <a class="hb-logo" href="index.html" title="Hasiera"><img src="irudiak/harrobia-logo.jpg" alt="Harrobia Lanbide Heziketako Ikastola Integratua" width="577" height="280"></a>
+  <nav class="hb-nav" aria-label="Gidak">
+    <a href="index.html" aria-current="page">Hasiera</a>
+    <a href="Gida_DB1_AS_Harrobia_EU.html">DB1 · Ubuntu</a>
+    <a href="Gida_DB3_AS_Harrobia_EU.html">DB3 · Windows Server</a>
+    <a href="Oinarriak_ER_Eredua.html">E-R eredua</a>
+    <a href="SQL_Gida_DDL_DML.html">SQL · DDL/DML</a>
+  </nav>
+</header>
+
+<div class="hero hb-home">
+  <div>
+    <div class="eyebrow">Mikroinformatika Sistemak eta Sareak</div>
+    <h1>Datu-baseak: gidak eta praktikak</h1>
+    <p class="lede">MySQL zerbitzariak instalatu, datu-baseak diseinatu eta SQL bidez sortu eta kudeatu.</p>
+  </div>
+  <span class="hb-kubo hasiera" aria-hidden="true"></span>
+</div>
+
+<main class="hb-gidak">
+  <h2>Instalazioak</h2>
+  <div class="hb-txartelak">
+    <a class="hb-txartela" href="Gida_DB1_AS_Harrobia_EU.html">
+      <span class="hb-kubo" aria-hidden="true"></span>
+      <div><span class="kodea">DB1_AS · Oinarrizko instalazioak</span>
+        <h3>MySQL 8 zerbitzaria phpMyAdmin, DBeaver eta urruneko bezeroekin</h3>
+        <p>Zerbitzaria <code>u22</code>-n (Ubuntu 22.04) eta bezeroak <code>u20</code> eta <code>w10</code>-tik.</p></div>
+    </a>
+    <a class="hb-txartela" href="Gida_DB3_AS_Harrobia_EU.html">
+      <span class="hb-kubo" aria-hidden="true"></span>
+      <div><span class="kodea">DB3_AS · Oinarrizko instalazioak 2</span>
+        <h3>MySQL 8 zerbitzaria Windows Server 2019-n, phpMyAdmin, HeidiSQL eta urruneko bezeroekin</h3>
+        <p>Zerbitzaria <code>ws19</code>-n eta bezeroak <code>u20</code> eta <code>w10</code>-tik.</p></div>
+    </a>
+  </div>
+
+  <h2>Diseinua eta SQL</h2>
+  <div class="hb-txartelak">
+    <a class="hb-txartela" href="Oinarriak_ER_Eredua.html">
+      <span class="hb-kubo" aria-hidden="true"></span>
+      <div><span class="kodea">Datu-baseen diseinua</span>
+        <h3>Entitate-Erlazio ereduaren oinarriak</h3>
+        <p>Kardinalitatea, entitate ahulak, hirunako eta errekurtsiboak diren erlazioak, eta forma normalak.</p></div>
+    </a>
+    <a class="hb-txartela" href="SQL_Gida_DDL_DML.html">
+      <span class="hb-kubo" aria-hidden="true"></span>
+      <div><span class="kodea">SQL praktikan</span>
+        <h3>SQL phpMyAdmin-en — datu-baseak, taulak eta datuak</h3>
+        <p>DDL eta DML MySQL 8-n · CREATE, ALTER, DROP, INSERT, UPDATE, DELETE</p></div>
+    </a>
+  </div>
+</main>
+
+<footer class="hb-foot">
+  <img src="logoak.png" alt="AENOR ER-1764/2001 eta IQNet ziurtagiriak · Harrobia Lanbide Heziketako Ikastola Integratua" width="867" height="97">
+  <p><strong>Harrobia Ikastola</strong> · Lanbide Heziketako Ikastola Integratua · Kantera plaza, 4 · Bilbo</p>
+</footer>
+
+</body>
+</html>

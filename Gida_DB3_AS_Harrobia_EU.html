@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="eu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DB3_AS · Instalazio gida · Harrobia Ikastola</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Karla:wght@400;500;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red: #E2001A; --red-dark: #B4000F;
+  --blue: #4FB6E0; --blue-dark: #1D8FBF; --blue-pale: #EAF7FC;
+  --ink: #1C2226; --paper: #FFFFFF; --stone: #F2FAFD; --stone-line: #CDEAF3;
+  --graphite: #55565B; --code-bg: #14222B; --code-ink: #E7F3F8; --radius: 3px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: 'Karla', sans-serif; font-size: 16.5px; line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+.cube { width: 34px; height: 34px; position: relative; flex-shrink: 0; }
+.cube svg { display:block; }
+header.top {
+  background: #fff; color: var(--ink); padding: 20px 32px;
+  display: flex; align-items: center; gap: 16px;
+  position: sticky; top: 0; z-index: 50;
+  border-bottom: 4px solid var(--red);
+  box-shadow: 0 2px 12px rgba(29,143,191,0.08);
+}
+header.top .brand { display: flex; align-items: center; gap: 14px; }
+header.top .brand-text {
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 800;
+  letter-spacing: 0.04em; font-size: 22px; text-transform: uppercase;
+  line-height: 1; color: var(--ink);
+}
+header.top .brand-text span {
+  display: block; font-family: 'Karla', sans-serif; font-weight: 500;
+  font-size: 11.5px; letter-spacing: 0.08em; color: var(--blue-dark);
+  text-transform: none; margin-top: 4px;
+}
+header.top .course-tag {
+  margin-left: auto; display: flex; gap: 8px;
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.03em; font-size: 13px;
+}
+header.top .course-tag .pill { padding: 5px 12px; border-radius: var(--radius); }
+header.top .course-tag .pill.a { background: var(--red); color: #fff; }
+header.top .course-tag .pill.b { background: var(--blue-pale); color: var(--blue-dark); border: 1px solid var(--stone-line); }
+
+header.top .logo{display: flex; align-items: center; flex:1; justify-content: center; gap: 1;  }
+header.top .logo img.flotante{ width: 20%; height: 59%; margin-top: 0%; margin-right:0%;}
+.hero {
+  padding: 64px 32px 48px; max-width: 960px; margin: 0 auto;
+  background: linear-gradient(180deg, var(--stone) 0%, #fff 100%);
+}
+.hero .eyebrow {
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.14em; font-size: 13px;
+  color: var(--red); display: flex; align-items: center; gap: 10px; margin-bottom: 18px;
+}
+.hero .eyebrow::before { content: ""; width: 22px; height: 3px; background: var(--red); display: inline-block; }
+.hero h1 {
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 40px;
+  line-height: 1.1; margin: 0 0 22px; letter-spacing: -0.01em; max-width: 20ch; color: var(--ink);
+}
+.hero p.lede { font-size: 18px; color: var(--graphite); max-width: 62ch; margin: 0 0 14px; }
+.hero .warn {
+  margin-top: 28px; background: #fff; border: 1px solid var(--stone-line);
+  border-left: 4px solid var(--red); padding: 16px 20px; border-radius: var(--radius);
+  font-size: 15px; color: #2c2c2e;
+}
+.hero .warn strong { color: var(--red-dark); }
+.layout {
+  display: grid; grid-template-columns: 270px minmax(0,1fr); gap: 0;
+  max-width: 1180px; margin: 0 auto; align-items: start;
+}
+nav.toc-wrap {
+  position: sticky; top: 76px; align-self: start; height: calc(100vh - 76px);
+  overflow-y: auto; padding: 36px 20px 60px 32px; background: var(--stone);
+  border-right: 1px solid var(--stone-line);
+}
+nav.toc-wrap .toc-label {
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.1em; font-size: 12px; color: var(--blue-dark); margin-bottom: 14px;
+}
+.toc ul { list-style: none; margin: 0; padding-left: 14px; border-left: 1px solid var(--stone-line); }
+.toc > ul { padding-left: 0; border-left: none; }
+.toc li { margin: 3px 0; }
+.toc a {
+  color: var(--graphite); text-decoration: none; font-size: 13.5px; line-height: 1.4;
+  display: block; padding: 3px 0; transition: color .15s ease;
+}
+.toc > ul > li > a {
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: uppercase;
+  font-size: 13.5px; letter-spacing: .02em; color: var(--ink); margin-top: 14px;
+}
+.toc a:hover { color: var(--red); }
+main.content { padding: 40px 48px 100px; max-width: 820px; }
+main.content h2 {
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 800; text-transform: uppercase;
+  font-size: 26px; letter-spacing: 0.01em; color: var(--ink); margin: 64px 0 6px;
+  padding-bottom: 14px; border-bottom: 3px solid var(--blue);
+}
+main.content h2::before {
+  content: ""; display: inline-block; width: 14px; height: 14px; background: var(--red);
+  margin-right: 12px; transform: rotate(45deg); vertical-align: middle;
+}
+main.content h2:first-of-type { margin-top: 0; }
+main.content h3 {
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 20px;
+  color: var(--blue-dark); margin: 40px 0 12px; padding-left: 14px; border-left: 4px solid var(--red);
+}
+main.content p { margin: 0 0 16px; color: #2A2A2C; }
+main.content strong { color: var(--ink); }
+main.content hr { border: none; border-top: 1px solid var(--stone-line); margin: 56px 0; }
+main.content ul { padding-left: 22px; margin: 0 0 16px; }
+main.content ul li { margin-bottom: 6px; }
+main.content ul li::marker { color: var(--red); }
+main.content ol { list-style: none; counter-reset: step; padding-left: 0; margin: 0 0 20px; }
+main.content ol > li {
+  counter-increment: step; position: relative; padding: 10px 0 10px 46px;
+  margin-bottom: 4px; border-bottom: 1px dashed var(--stone-line);
+}
+main.content ol > li:last-child { border-bottom: none; }
+main.content ol > li::before {
+  content: counter(step); position: absolute; left: 0; top: 9px; width: 28px; height: 28px;
+  background: var(--red); color: #fff; font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center;
+  border-radius: var(--radius);
+}
+main.content ol > li > ol { margin-top: 10px; }
+main.content ol > li > ol > li::before { background: var(--blue-dark); }
+main.content code {
+  font-family: 'JetBrains Mono', monospace; background: var(--blue-pale); color: var(--red-dark);
+  padding: 2px 6px; border-radius: var(--radius); font-size: 0.86em;
+}
+main.content pre {
+  background: var(--code-bg); color: var(--code-ink); padding: 18px 20px; border-radius: var(--radius);
+  overflow-x: auto; margin: 0 0 20px; border-left: 4px solid var(--blue);
+}
+main.content pre code { background: none; color: inherit; padding: 0; font-size: 13.5px; line-height: 1.6; }
+main.content blockquote {
+  margin: 24px 0; padding: 16px 22px; background: var(--blue-pale);
+  border-left: 4px solid var(--blue-dark); border-radius: var(--radius); color: #2c3c44;
+}
+main.content blockquote p:last-child { margin-bottom: 0; }
+main.content table { width: 100%; border-collapse: collapse; margin: 0 0 20px; font-size: 14.5px; }
+main.content table th, main.content table td { border: 1px solid var(--stone-line); padding: 8px 12px; text-align: left; }
+main.content table th {
+  background: var(--blue-dark); color: #fff; font-family: 'Barlow Condensed', sans-serif;
+  text-transform: uppercase; font-size: 12.5px; letter-spacing: .04em;
+}
+footer.foot {
+  background: var(--stone); color: var(--graphite); text-align: center; padding: 34px 20px;
+  font-size: 13px; font-family: 'Karla', sans-serif; border-top: 1px solid var(--stone-line);
+}
+footer.foot strong { color: var(--ink); }
+footer.foot .cube { margin: 0 auto 14px; }
+a.top-link {
+  position: fixed; bottom: 24px; right: 24px; background: var(--red); color: #fff;
+  width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center;
+  justify-content: center; text-decoration: none; font-size: 18px;
+  box-shadow: 0 4px 14px rgba(29,143,191,.35); z-index: 60;
+}
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  nav.toc-wrap { display:none; }
+  main.content { padding: 32px 22px 80px; max-width: 100%; }
+  .hero { padding: 44px 22px 32px; }
+  .hero h1 { font-size: 30px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+<link rel="icon" type="image/png" href="irudiak/kuboa.png">
+<link rel="stylesheet" href="harrobia.css">
+<script src="harrobia.js" defer></script>
+</head>
+<body>
+
+<header class="hb-bar" id="top">
+  <a class="hb-logo" href="index.html" title="Hasiera"><img src="irudiak/harrobia-logo.jpg" alt="Harrobia Lanbide Heziketako Ikastola Integratua" width="577" height="280"></a>
+  <nav class="hb-nav" aria-label="Gidak">
+    <a href="index.html">Hasiera</a>
+    <a href="Gida_DB1_AS_Harrobia_EU.html">DB1 · Ubuntu</a>
+    <a href="Gida_DB3_AS_Harrobia_EU.html" aria-current="page">DB3 · Windows Server</a>
+    <a href="Oinarriak_ER_Eredua.html">E-R eredua</a>
+    <a href="SQL_Gida_DDL_DML.html">SQL · DDL/DML</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="eyebrow">Oinarrizko instalazioak 2</div>
+  <h1>MySQL 8 zerbitzaria Windows Server 2019-n, phpMyAdmin, HeidiSQL eta urruneko bezeroekin</h1>
+  <p class="lede">Gida osoa, klik-a-klik, <code>ws19</code>-n (Windows Server 2019) zerbitzaria altxatzeko eta <code>u20</code> eta <code>w10</code>-tik konektatzeko phpMyAdmin, terminal/CMD, DBeaver eta HeidiSQL bidez.</p>
+  <div class="hb-tags"><span>DB3_AS</span><span>Sarekoak &gt; Datu-baseak</span><span>Mikroinformatika Sistemak eta Sareak</span></div>
+  <div class="warn"><strong>Ezer instalatu baino lehen:</strong> hasi 0. Zatitik. Hiru makinen arteko sarea ondo muntatuta ez badago, ondorengo urruneko konexio-pausorik bat ere ez da ibiliko.</div>
+</div>
+
+<div class="layout">
+  <nav class="toc-wrap">
+    <button type="button" class="toc-label">Aurkibidea</button>
+    <div class="toc">
+<ul>
+<li><a href="#0-zatia-hiru-makinen-arteko-sarea">0. ZATIA — Hiru makinen arteko sarea</a><ul>
+<li><a href="#01-aurreko-praktikatik-bazatoz">0.1. Aurreko praktikatik bazatoz</a></li>
+<li><a href="#02-hutsetik-hasten-bazara-nat-sarea-sortu">0.2. Hutsetik hasten bazara — NAT Sarea sortu</a></li>
+<li><a href="#03-ws19-labbd-sarera-konektatu">0.3. "ws19" LabBD sarera konektatu</a></li>
+<li><a href="#04-sarea-egiaztatu">0.4. Sarea egiaztatu</a></li>
+</ul>
+</li>
+<li><a href="#1-zatia-ws19-sortu-eta-instalatu-windows-server-2019">1. ZATIA — "ws19" sortu eta instalatu (Windows Server 2019)</a><ul>
+<li><a href="#11-iso-irudia-deskargatu">1.1. ISO irudia deskargatu</a></li>
+<li><a href="#12-makina-birtuala-sortu">1.2. Makina birtuala sortu</a></li>
+<li><a href="#13-windows-server-2019-instalatu">1.3. Windows Server 2019 instalatu</a></li>
+<li><a href="#14-guest-additions">1.4. Guest Additions</a></li>
+<li><a href="#15-ie-segurtasun-hobetuaren-konfigurazioa-desaktibatu">1.5. IE segurtasun hobetuaren konfigurazioa desaktibatu</a></li>
+<li><a href="#16-firefox-instalatu">1.6. Firefox instalatu</a></li>
+</ul>
+</li>
+<li><a href="#2-zatia-u20-eta-w10-lortu-praktika-honetarako">2. ZATIA — "u20" eta "w10" lortu praktika honetarako</a><ul>
+<li><a href="#21-u20-eta-w10-klonatu">2.1. "u20" eta "w10" klonatu</a></li>
+<li><a href="#22-klonatutakoak-antolatu-eta-egiaztatu">2.2. Klonatutakoak antolatu eta egiaztatu</a></li>
+<li><a href="#23-alternatiba-hutsetik-sortu">2.3. Alternatiba — hutsetik sortu</a></li>
+</ul>
+</li>
+<li><a href="#3-zatia-instalazioa-ws19-n-zerbitzaria">3. ZATIA — Instalazioa "ws19"-n (zerbitzaria)</a><ul>
+<li><a href="#31-microsoft-visual-c-2019-redistributable-x64-instalatu">3.1. Microsoft Visual C++ 2019 Redistributable (x64) instalatu</a></li>
+<li><a href="#32-mysql-8-zerbitzaria-instalatu">3.2. MySQL 8 zerbitzaria instalatu</a></li>
+<li><a href="#33-sarbide-kontuak-prestatu">3.3. Sarbide-kontuak prestatu</a></li>
+<li><a href="#34-phpmyadmin-instalatu-appserv-bidez">3.4. phpMyAdmin instalatu AppServ bidez</a></li>
+<li><a href="#35-phpmyadmin-lokalean-egiaztatu">3.5. phpMyAdmin lokalean egiaztatu</a></li>
+<li><a href="#36-heidisql-instalatu-ws19-n-eta-konexio-lokala-egiaztatu">3.6. HeidiSQL instalatu "ws19"-n eta konexio lokala egiaztatu</a></li>
+</ul>
+</li>
+<li><a href="#4-zatia-ws19-urruneko-konexioak-onartzeko-prestatu">4. ZATIA — "ws19" urruneko konexioak onartzeko prestatu</a></li>
+<li><a href="#5-zatia-bezeroetatik-ws19-ra-urruneko-konexioak">5. ZATIA — Bezeroetatik "ws19"-ra urruneko konexioak</a><ul>
+<li><a href="#51-u20-tik-phpmyadmin-ekin">5.1. "u20"-tik phpMyAdmin-ekin</a></li>
+<li><a href="#52-u20-tik-terminalarekin">5.2. "u20"-tik terminalarekin</a></li>
+<li><a href="#53-u20-tik-dbeaver-ekin">5.3. "u20"-tik DBeaver-ekin</a></li>
+<li><a href="#54-w10-tik-phpmyadmin-ekin">5.4. "w10"-tik phpMyAdmin-ekin</a></li>
+<li><a href="#55-w10-tik-komando-lerroarekin-cmd">5.5. "w10"-tik komando-lerroarekin (CMD)</a></li>
+<li><a href="#56-w10-tik-heidisql-ekin">5.6. "w10"-tik HeidiSQL-ekin</a></li>
+</ul>
+</li>
+<li><a href="#lan-ordenaren-laburpena">Lan-ordenaren laburpena</a></li>
+</ul>
+</div>
+
+  </nav>
+  <main class="content">
+    <p>Gida honek Ubuntu-ko praktikaren eszenatoki bera muntatzen du, baina zerbitzaria <strong>Windows Server 2019</strong>-n exekutatzen delarik Linux-en ordez: MySQL 8, phpMyAdmin (AppServ bidez) eta HeidiSQL <code>ws19</code>-n, eta konexioa <code>u20</code>-tik (Ubuntu) eta <code>w10</code>-tik (Windows 10) phpMyAdmin, terminal/cmd, DBeaver eta HeidiSQL bidez.</p>
+<p>Aurreko praktikatik <code>u20</code> eta <code>w10</code> badauzkazu, ez da beharrezkoa hutsetik sortzea: klonatu egiten dira (2. Zatia) jatorrizkoak ukitu gabe kopia independente bat izateko. Hutsetik hasten bazara, jarraitu gida osoa ordenean.</p>
+<hr />
+<h2 id="0-zatia-hiru-makinen-arteko-sarea">0. ZATIA — Hiru makinen arteko sarea</h2>
+<h3 id="01-aurreko-praktikatik-bazatoz">0.1. Aurreko praktikatik bazatoz</h3>
+<p><code>u20</code> eta <code>w10</code> jada aurreko praktikako <code>LabBD</code> NAT Sarera konektatuta badaude, gauza berri bakarra egin behar da: <code>ws19</code> sare berera konektatu sortu bezain laster (0.3 atala). Sarearen sorrera bera saltatu daiteke, jada existitzen baita.</p>
+<h3 id="02-hutsetik-hasten-bazara-nat-sarea-sortu">0.2. Hutsetik hasten bazara — NAT Sarea sortu</h3>
+<ol>
+<li>Ireki <strong>VirtualBox</strong>.</li>
+<li><strong>"Fitxategia"</strong> menua (goian ezkerraldean) → <strong>"Tresnak"</strong> → <strong>"Sareen kudeatzailea"</strong>, edo <strong>"Hobespenak..."</strong> instalatutako bertsioak azpimenu hori ez badu.</li>
+<li>Irekitzen den leihoan, ezkerraldeko panelean, <strong>"Sarea"</strong> kategoria.</li>
+<li><strong>"NAT Sareak"</strong> fitxa (goian). <strong>"+"</strong> ikono berdea gehitzeko.</li>
+<li>Egin klik bikoitza errenkada berrian editatzeko:<ul><li><strong>Sarearen izena</strong>: <code>LabBD</code></li><li><strong>Sarearen CIDR</strong>: utzi proposatutako balioa (adibidez <code>10.0.20.0/24</code>)</li><li>Markatu <strong>"DHCP onartzen du"</strong></li></ul></li>
+<li><strong>"Onartu"</strong> → <strong>"Onartu"</strong> Hobespenak ixteko.</li>
+</ol>
+<h3 id="03-ws19-labbd-sarera-konektatu">0.3. "ws19" <code>LabBD</code> sarera konektatu</h3>
+<p><code>ws19</code> VM sortuta (1. Zatia) eta <strong>itzalita</strong> dagoela:</p>
+<ol>
+<li>Hautatu VirtualBox Manager-en, klik <strong>"Konfigurazioa"</strong>-n (engranaje).</li>
+<li><strong>"Sarea"</strong> kategoria → <strong>"1. Egokitzailea"</strong> fitxa.</li>
+<li>Markatu <strong>"Sare-egokitzailea gaitu"</strong>.</li>
+<li><strong>"Konektatuta hona:"</strong> → <strong>"NAT Sarea"</strong>.</li>
+<li><strong>"Izena:"</strong> → <code>LabBD</code>.</li>
+<li><strong>"Onartu"</strong>.</li>
+</ol>
+<h3 id="04-sarea-egiaztatu">0.4. Sarea egiaztatu</h3>
+<ol>
+<li>Piztu <code>ws19</code>, sartu Windows-en.</li>
+<li>Ireki <strong>Komando-lerroa</strong> (bilatu "cmd" Windows-en bilatzailean).</li>
+<li>Idatzi <code>ipconfig</code> eta sakatu Enter. Bilatu <strong>"Dirección IPv4"</strong> lerroa sare-egokitzailearen azpian; adibidez <code>10.0.20.11</code>. Idatzi — gida osoan zehar erabiliko da urruneko konexioetarako.</li>
+<li>Idatzi <code>ping 8.8.8.8</code> eta sakatu Enter; erantzuten badu, Interneteko irteera badago.</li>
+</ol>
+<p><code>u20</code> eta <code>w10</code>-ren sarearen egiaztapena 2. Zatian egiten da, klonatu bezain laster (une horretan IP berri bat izango dute, aurreko praktikan zutenaz bestelakoa).</p>
+<hr />
+<h2 id="1-zatia-ws19-sortu-eta-instalatu-windows-server-2019">1. ZATIA — "ws19" sortu eta instalatu (Windows Server 2019)</h2>
+<h3 id="11-iso-irudia-deskargatu">1.1. ISO irudia deskargatu</h3>
+<ol>
+<li>Ostalari-ordenagailuan, bilatu <strong>"Windows Server 2019 evaluation download"</strong> eta sartu Microsoft-en ebaluazio-orrian (<code>microsoft.com/evalcenter</code>).</li>
+<li>Bilatu <strong>"Windows Server 2019"</strong>, bete deskarga-formularioa eta deskargatu <strong>64 biteko ISOa</strong>. 180 eguneko ebaluazio-bertsio gratuitoa da, praktika honetarako nahikoa.</li>
+</ol>
+<h3 id="12-makina-birtuala-sortu">1.2. Makina birtuala sortu</h3>
+<ol>
+<li>VirtualBox Manager → <strong>"Berria"</strong> botoia.</li>
+<li><strong>Izena</strong>: <code>ws19</code>. <strong>Mota</strong>: <code>Microsoft Windows</code>. <strong>Bertsioa</strong>: <code>Windows 2019 (64-bit)</code> (instalatutako VirtualBox bertsioak ez badu zerrendatzen, hautatu <code>Other Windows (64-bit)</code>).</li>
+<li><strong>"Hurrengoa"</strong>.</li>
+<li><strong>Oinarrizko memoria (RAM)</strong>: <code>4096</code> MB gutxienez (hobe <code>6144</code> ekipoak ahalbidetzen badu).</li>
+<li><strong>"Hurrengoa"</strong>.</li>
+<li><strong>"Sortu disko gogor birtual bat orain"</strong> → <strong>"Hurrengoa"</strong>.</li>
+<li><strong>VDI</strong> mota, <strong>"Dinamikoki erreserbatua"</strong>, tamaina <code>50</code> GB. <strong>"Sortu"</strong>.</li>
+<li>Hautatu <code>ws19</code> → <strong>"Konfigurazioa"</strong> → <strong>"Sistema"</strong> → <strong>"Prozesadorea"</strong> fitxa → <code>2</code> prozesadore graduatzaileak uzten badu.</li>
+<li><strong>"Konfigurazioa"</strong> → <strong>"Biltegiratzea"</strong> → klik disko optiko hutsean → eskuineko disko-ikonoa → <strong>"Aukeratu disko-fitxategi bat..."</strong> → hautatu deskargatutako Windows Server 2019 <code>.iso</code>-a. <strong>"Onartu"</strong>.</li>
+<li>Aplikatu 0.3 ataleko sarea.</li>
+<li>Hautatu <code>ws19</code> → <strong>"Abiarazi"</strong>.</li>
+</ol>
+<h3 id="13-windows-server-2019-instalatu">1.3. Windows Server 2019 instalatu</h3>
+<ol>
+<li>Hizkuntza, ordua eta teklatua, klik <strong>"Hurrengoa"</strong>.</li>
+<li>Klik <strong>"Instalatu orain"</strong>-n.</li>
+<li>Produktu-gakoa eskatzen badu, klik <strong>"Ez daukat produktu-gakorik"</strong>-n.</li>
+<li><strong>Sistema eragilearen hautaketa</strong>: hautatu izenean <strong>"(Desktop Experience)"</strong> duen aukera — adibidez <strong>"Windows Server 2019 Standard Evaluation (Desktop Experience)"</strong>. Ezinbestekoa da interfaze grafikoa izateko. Klik <strong>"Hurrengoa"</strong>.</li>
+<li>Onartu lizentzia-baldintzak, klik <strong>"Hurrengoa"</strong>.</li>
+<li>Instalazio mota: <strong>"Pertsonalizatua: instalatu Windows soilik"</strong>.</li>
+<li>Hautatu eskuragarri dagoen disko bakarra (birtuala) eta klik <strong>"Hurrengoa"</strong>.</li>
+<li>Itxaron instalatu eta hainbat aldiz berrabiarazi arte.</li>
+<li>Berrabiarazi ondoren, ezarri <strong>Administrador</strong> erabiltzailearen pasahitza, bi aldiz idatziz.</li>
+<li>Saio-hasieran, erabili VM-aren leihoaren menua: <strong>"Sarrera"</strong> → <strong>"Teklatua"</strong> → <strong>"Sartu Ctrl-Alt-Supr"</strong>.</li>
+<li>Idatzi Administrador-en pasahitza eta sartu.</li>
+</ol>
+<h3 id="14-guest-additions">1.4. Guest Additions</h3>
+<ol>
+<li><code>ws19</code> piztuta dagoela, VM-aren leihoaren menu-barran: <strong>"Gailuak"</strong> → <strong>"Sartu Guest Additions CD irudia..."</strong>.</li>
+<li>Ireki Windows-en Esploratzailea (karpeta-ikonoa ataza-barran) eta bilatu CD birtuala.</li>
+<li>Egin klik bikoitza <strong><code>VBoxWindowsAdditions.exe</code></strong>-n.</li>
+<li>Kontuen kontroleko abisu bat agertzen bada, klik <strong>"Bai"</strong>.</li>
+<li>Jarraitu morroia <strong>"Next"</strong>-ekin pantaila bakoitzean, eta <strong>"Install"</strong> amaieran; kontrolatzailearen fabrikatzaileaz galdetzen badu, klik <strong>"Instalatu"</strong>.</li>
+<li>Markatu <strong>"Reboot now"</strong> eta klik <strong>"Finish"</strong>.</li>
+</ol>
+<h3 id="15-ie-segurtasun-hobetuaren-konfigurazioa-desaktibatu">1.5. IE segurtasun hobetuaren konfigurazioa desaktibatu</h3>
+<p>Pauso hau ezinbestekoa da ezer deskargatu baino lehen (Firefox, MySQL, AppServ, HeidiSQL); gabe, edozein orrialdek etengabeko blokeoak erakusten ditu.</p>
+<ol>
+<li><strong>"Administrador del servidor"</strong>-en (saioa hastean bakarrik irekitzen da; ez bada, bilatu Hasi menuan), ezkerraldeko panelean, klik <strong>"Servidor local"</strong>-en.</li>
+<li>Eskuinaldeko panelean, <strong>"Configuración de seguridad mejorada de IE"</strong> errenkadan, klik <strong>"Activado"</strong> estekan.</li>
+<li>Markatu <strong>"Desactivado"</strong> <strong>"Administradores"</strong>-entzat eta <strong>"Usuarios"</strong>-entzat.</li>
+<li>Klik <strong>"Aceptar"</strong>-en.</li>
+</ol>
+<h3 id="16-firefox-instalatu">1.6. Firefox instalatu</h3>
+<ol>
+<li>Ireki Internet Explorer edo Microsoft Edge.</li>
+<li>Joan <code>mozilla.org</code>-era, klik <strong>"Descargar Firefox"</strong>-en.</li>
+<li>Exekutatu deskargatutako instalatzailea, klik <strong>"Sí"</strong> Kontuen kontrolean agertzen bada.</li>
+<li>Osatu instalatzailea lehenetsitako aukerekin.</li>
+<li>Hemendik aurrera, erabili Firefox gida osoan.</li>
+</ol>
+<hr />
+<h2 id="2-zatia-u20-eta-w10-lortu-praktika-honetarako">2. ZATIA — "u20" eta "w10" lortu praktika honetarako</h2>
+<p>Aurreko praktikatik <code>u20</code> eta <code>w10</code> badauzkazu, aukerarik onena <strong>klonatzea</strong> da: kopia guztiz independente bat lortzen da minutu gutxitan, sistema eragilearen instalazioa errepikatu gabe, eta jatorrizkoak intaktu geratzen dira.</p>
+<h3 id="21-u20-eta-w10-klonatu">2.1. "u20" eta "w10" klonatu</h3>
+<p>Errepikatu sekuentzia hau behin <code>u20</code>-rentzat eta behin <code>w10</code>-rentzat.</p>
+<ol>
+<li>VirtualBox Manager-en, ziurtatu makina <strong>itzalita</strong> dagoela (ez pausatuta ez egoera gordean).</li>
+<li>Hautatu makina klik batekin.</li>
+<li>Klik eskuinarekin → <strong>"Klonatu..."</strong>.</li>
+<li><strong>"Makinaren izen berria"</strong>-n, idatzi jatorrizkoaz bestelako izen bat, adibidez <code>u20-DB3AS</code>.</li>
+<li>Markatu <strong>"Sare-txartel guztien MAC helbidea berrasieratu"</strong> (zenbait bertsiotan jada markatuta dator).</li>
+<li>Klik <strong>"Hurrengoa"</strong>.</li>
+<li><strong>"Klonazio mota"</strong>-n, hautatu <strong>"Klonazio osoa"</strong>.</li>
+<li>Klik <strong>"Klonatu"</strong> eta itxaron amaitu arte.</li>
+<li>Errepikatu <code>w10</code>-rentzat, kopiari <code>w10-DB3AS</code> izena jarriz.</li>
+</ol>
+<h3 id="22-klonatutakoak-antolatu-eta-egiaztatu">2.2. Klonatutakoak antolatu eta egiaztatu</h3>
+<ol>
+<li>Hautatu bi klonatutakoak Ctrl+klik-ekin, klik eskuinarekin → <strong>"Elkartu"</strong>, eta jarri <code>bezeroak_sarekoak_DB3AS</code> izena taldeari.</li>
+<li>Hautatu <code>u20-DB3AS</code> → <strong>"Konfigurazioa"</strong> → <strong>"Sarea"</strong> → <strong>"1. Egokitzailea"</strong> fitxa → egiaztatu <strong>"Konektatuta hona: NAT Sarea"</strong> eta <strong>"Izena: LabBD"</strong>. Errepikatu <code>w10-DB3AS</code>-n.</li>
+<li>Piztu <code>u20-DB3AS</code>, ireki terminala, exekutatu <code>ip a</code> eta idatzi IP berria. Egin gauza bera <code>w10-DB3AS</code>-n <code>ipconfig</code>-ekin.</li>
+<li>Gida osoan zehar, "<code>u20</code>" eta "<code>w10</code>" makina klonatu hauei egiten die erreferentzia.</li>
+</ol>
+<h3 id="23-alternatiba-hutsetik-sortu">2.3. Alternatiba — hutsetik sortu</h3>
+<p>Aurreko praktikako <code>u20</code> eta <code>w10</code> ez badituzu, sortu Ubuntu praktikako prozedura bera jarraituz: VM sortu, dagokion ISOa muntatu (Ubuntu 20.04.6 LTS Desktop / Windows 10 Profesionala), sistema instalatu, Guest Additions instalatu, eta 1. Egokitzailea <code>LabBD</code> NAT Sarera konektatu (0.3 atala).</p>
+<hr />
+<h2 id="3-zatia-instalazioa-ws19-n-zerbitzaria">3. ZATIA — Instalazioa "ws19"-n (zerbitzaria)</h2>
+<h3 id="31-microsoft-visual-c-2019-redistributable-x64-instalatu">3.1. Microsoft Visual C++ 2019 Redistributable (x64) instalatu</h3>
+<ol>
+<li><code>ws19</code>-n, Firefox-ekin, bilatu <strong>"microsoft visual c++ 2019 redistributable x64 download"</strong> eta sartu Microsoft-en orrialde ofizialean.</li>
+<li>Deskargatu <strong>X64</strong> bertsioa.</li>
+<li>Exekutatu instalatzailea, klik <strong>"Sí"</strong> Kontuen kontrolean, klik <strong>"Install"</strong>, itxaron eta klik <strong>"Close"</strong>.</li>
+</ol>
+<h3 id="32-mysql-8-zerbitzaria-instalatu">3.2. MySQL 8 zerbitzaria instalatu</h3>
+<ol>
+<li>Firefox-en, bilatu <strong>"MySQL Installer download"</strong> eta sartu <code>dev.mysql.com/downloads/installer/</code>-en.</li>
+<li>Deskargatu <strong>"mysql-installer-community-"</strong>-rekin hasten den fitxategia.</li>
+<li>Saioa hasteko eskatzen badu, erabili <strong>"No thanks, just start my download"</strong> esteka.</li>
+<li>Exekutatu instalatzailea, klik <strong>"Sí"</strong> Kontuen kontrolean.</li>
+<li>Onartu lizentzia, klik <strong>"Next"</strong>.</li>
+<li><strong>"Choosing a Setup Type"</strong>: hautatu <strong>"Server only"</strong>. Klik <strong>"Next"</strong>, gero <strong>"Execute"</strong>.</li>
+<li>Paketea prestatzen amaitzean, klik <strong>"Next"</strong>.</li>
+<li><strong>"Type and Networking"</strong>: utzi <strong>"Config Type: Development Computer"</strong>, <strong>"Connectivity: TCP/IP"</strong> <strong>Port: 3306</strong>-rekin, eta markatu <strong>"Open Windows Firewall ports for network access"</strong>. Klik <strong>"Next"</strong>.</li>
+<li><strong>"Authentication Method"</strong>: hautatu <strong>"Use Legacy Authentication Method (Retain MySQL 5.x Compatibility)"</strong>. Klik <strong>"Next"</strong>.</li>
+<li><strong>"Accounts and Roles"</strong>: <strong>"MySQL Root Password"</strong>-en idatzi <code>1617@M$$</code> bi aldiz. Klik <strong>"Next"</strong>.</li>
+<li><strong>"Windows Service"</strong>: utzi <strong>"Configure MySQL Server as a Windows Service"</strong> markatuta, <strong>"Windows Service Name: MySQL80"</strong>, eta <strong>"Start the MySQL Server at System Startup"</strong> markatuta. Klik <strong>"Next"</strong>.</li>
+<li><strong>"Server File Permissions"</strong>: utzi lehenetsitako aukera. Klik <strong>"Next"</strong>.</li>
+<li><strong>"Apply Configuration"</strong>: klik <strong>"Execute"</strong>. Itxaron pauso guztiek ✓ berdea izan arte.</li>
+<li>Klik <strong>"Finish"</strong>, gero <strong>"Next"</strong> eta <strong>"Finish"</strong> berriro.</li>
+</ol>
+<h3 id="33-sarbide-kontuak-prestatu">3.3. Sarbide-kontuak prestatu</h3>
+<p>Instalazioak <code>root</code>@<code>localhost</code> kontu bakarra uzten du, <code>mysql_native_password</code>-ekin autentifikatuta (9. pausoan hautatutako "Legacy" metodoa). Kontu hori da phpMyAdmin-ek erabiliko duena, eta ezer ukitu gabe funtzionatzen du. Hala ere, <code>u20</code> eta <code>w10</code>-tik 5. Zatian konektatuko diren bezeroek beste autentifikazio-metodo bat behar dute, <code>caching_sha2_password</code>, beraz hemen bigarren kontu berariazko bat sortzen da urruneko konexioetarako, lehena ukitu gabe.</p>
+<ol>
+<li>Ireki <strong>Komando-lerroa</strong>.</li>
+<li>Idatzi:</li>
+</ol>
+<pre><code>cd "C:\Program Files\MySQL\MySQL Server 8.0\bin"</code></pre>
+<p>(karpetaren izena bestelakoa bada beste bertsio bat instalatu delako, egiaztatu izen zehatza <code>C:\Program Files\MySQL\</code>-n eta erabili hori)</p>
+<ol start="3">
+<li>Konektatu lokalean:</li>
+</ol>
+<pre><code>mysql -u root -p</code></pre>
+<p>pasahitza <code>1617@M$$</code>.</p>
+<ol start="4">
+<li><code>mysql&gt;</code> gonbitean, itsatsi bloke hau osorik eta sakatu Enter:</li>
+</ol>
+<pre><code>SET PERSIST authentication_policy = '*,,';
+CREATE USER 'root'@'%' IDENTIFIED WITH caching_sha2_password BY '1617@M$$';
+GRANT ALL PRIVILEGES ON *.* TO 'root'@'%' WITH GRANT OPTION;
+FLUSH PRIVILEGES;</code></pre>
+<p>Lehen lerroak zerbitzariaren autentifikazio-politika zabaltzen du edozein metodo onartzeko (lehenespenez instalazioan hautatutakoa bakarrik onartzen du), horrek ahalbidetzen du metodo desberdineko bi kontuak gatazkarik gabe egotea. Hurrengoek urruneko kontua sortzen dute.</p>
+<ol start="5">
+<li>Idatzi <code>exit;</code> irteteko.</li>
+</ol>
+<p>Hemendik aurrera, <code>root</code>@<code>localhost</code> (<code>ws19</code>-tik bertatik datozen konexioak, phpMyAdmin bezala) eta <code>root</code>@<code>%</code> (beste edozein IPtik datozenak) elkarren artean sartu gabe bizi dira; MySQL-k automatikoki hautatzen du zein aplikatu konexio bakoitzaren jatorriaren arabera.</p>
+<h3 id="34-phpmyadmin-instalatu-appserv-bidez">3.4. phpMyAdmin instalatu AppServ bidez</h3>
+<ol>
+<li>Firefox-en, bilatu <strong>"AppServ download"</strong> eta sartu <code>appservnetwork.com</code>-en.</li>
+<li>Deskargatu Windows-erako eskuragarri dagoen bertsio berriena.</li>
+<li>Exekutatu instalatzailea, klik <strong>"Sí"</strong> Kontuen kontrolean.</li>
+<li>Jarraitu hasierako morroia <strong>"Next"</strong>-ekin.</li>
+<li><strong>"Select Components"</strong>: markatu <strong>"Apache HTTP Server"</strong>, <strong>"PHP Hypertext Preprocessor"</strong> eta <strong>"phpMyAdmin"</strong>. <strong>Desmarkatu "MySQL Database"</strong> — MySQL 8 jada instalatuta dago bereizita. Klik <strong>"Next"</strong>.</li>
+<li><strong>"Apache HTTP Server Information"</strong>:<ul><li><strong>Server Name</strong>: <code>localhost</code></li><li><strong>Administrator's Email Address</strong>: edozein posta, adibidez <code>admin@example.com</code></li><li><strong>Apache HTTP Port</strong>: <code>90</code> (ez utzi 80, IIS-ek erabiltzen baitu)</li><li><strong>Apache HTTPS Port</strong>: <code>445</code> (ez utzi 443, IIS-ek ere erabiltzen baitu)</li></ul></li>
+<li>Klik <strong>"Next"</strong>.</li>
+<li>Konfigurazio-pantaila gehigarriren bat agertzen bada, utzi lehenetsitako balioak eta jarraitu <strong>"Next"</strong>-ekin.</li>
+<li>Klik <strong>"Install"</strong>, itxaron eta <strong>"Finish"</strong>.</li>
+</ol>
+<h3 id="35-phpmyadmin-lokalean-egiaztatu">3.5. phpMyAdmin lokalean egiaztatu</h3>
+<ol>
+<li>Firefox-en, <code>ws19</code>-ren barruan, joan:</li>
+</ol>
+<pre><code>localhost:90/phpmyadmin</code></pre>
+<ol start="2">
+<li>Hasi saioa <code>root</code> erabiltzailearekin eta <code>1617@M$$</code> pasahitzarekin.</li>
+</ol>
+<h3 id="36-heidisql-instalatu-ws19-n-eta-konexio-lokala-egiaztatu">3.6. HeidiSQL instalatu "ws19"-n eta konexio lokala egiaztatu</h3>
+<ol>
+<li>Firefox-en, joan <code>heidisql.com/download.php</code>-ra.</li>
+<li>Deskargatu <strong>"Installer, 32/64 bit combined"</strong>.</li>
+<li>Exekutatu instalatzailea, <strong>"Sí"</strong> Kontuen kontrolean.</li>
+<li><strong>"I Agree"</strong> → <strong>"Next"</strong> hainbat aldiz → <strong>"Install"</strong> → <strong>"Finish"</strong>.</li>
+<li>HeidiSQL-en sesio-leihoan:<ul><li><strong>Sarearen mota</strong>: <code>MariaDB or MySQL (TCP/IP)</code></li><li><strong>Ostalari-izena / IPa</strong>: <code>127.0.0.1</code></li><li><strong>Erabiltzailea</strong>: <code>root</code></li><li><strong>Pasahitza</strong>: <code>1617@M$$</code></li><li><strong>Ataka</strong>: <code>3306</code></li></ul></li>
+<li><strong>"Gorde"</strong> eta gero <strong>"Ireki"</strong>.</li>
+</ol>
+<hr />
+<h2 id="4-zatia-ws19-urruneko-konexioak-onartzeko-prestatu">4. ZATIA — "ws19" urruneko konexioak onartzeko prestatu</h2>
+<ol>
+<li>Bilatu <strong>"Firewall de Windows"</strong> Windows-en bilatzailean eta ireki.</li>
+<li>Ezkerraldeko panelean, klik <strong>"Activar o desactivar Firewall de Windows"</strong>-en.</li>
+<li><strong>"Configuración de ubicación de red doméstica o del trabajo (privada)"</strong>-n, markatu <strong>"Desactivar Firewall de Windows"</strong>.</li>
+<li><strong>"Configuración de ubicación de red pública"</strong>-n, markatu ere <strong>"Desactivar Firewall de Windows"</strong>.</li>
+<li>Klik <strong>"Aceptar"</strong>.</li>
+</ol>
+<p>Ekoizpeneko benetako zerbitzari batean, egokiena Firewall aktibo mantentzea eta behar diren portuak bakarrik irekitzea izango litzateke (90, 445, 3306); erabat desaktibatzea baliozko sinplifikazioa da praktika-ingurune isolatu honetarako.</p>
+<hr />
+<h2 id="5-zatia-bezeroetatik-ws19-ra-urruneko-konexioak">5. ZATIA — Bezeroetatik "ws19"-ra urruneko konexioak</h2>
+<h3 id="51-u20-tik-phpmyadmin-ekin">5.1. "u20"-tik phpMyAdmin-ekin</h3>
+<ol>
+<li>Piztu <code>u20</code>, ireki Firefox.</li>
+<li>Helbide-barran (0.4 atalean idatzitako <code>ws19</code>-ren benetako IParekin ordezkatuz):</li>
+</ol>
+<pre><code>http://10.0.20.11:90/phpmyadmin</code></pre>
+<ol start="3">
+<li>Hasi saioa <code>root</code> / <code>1617@M$$</code>-ekin.</li>
+</ol>
+<h3 id="52-u20-tik-terminalarekin">5.2. "u20"-tik terminalarekin</h3>
+<ol>
+<li>Ireki terminal bat <code>u20</code>-n. MySQL-ren bezeroa instalatuta ez badago:</li>
+</ol>
+<pre><code>sudo apt-get update
+sudo apt-get install mysql-client</code></pre>
+<ol start="2">
+<li>Konektatu:</li>
+</ol>
+<pre><code>mysql -h 10.0.20.11 -u root -p</code></pre>
+<p>Pasahitza <code>1617@M$$</code>.</p>
+<h3 id="53-u20-tik-dbeaver-ekin">5.3. "u20"-tik DBeaver-ekin</h3>
+<ol>
+<li>Instalatuta ez badago, deskargatu <code>dbeaver.io</code>-tik (<code>.deb</code> paketea) eta instalatu <code>sudo dpkg -i dbeaver-ce_*.deb</code>-rekin, ondoren <code>sudo apt-get install -f</code> beharrezkoa bada.</li>
+<li>Ireki DBeaver → <strong>"Database"</strong> → <strong>"New Database Connection"</strong> → <strong>MySQL</strong> → <strong>"Next"</strong>.</li>
+<li><strong>Server Host</strong>: <code>10.0.20.11</code>. <strong>Port</strong>: <code>3306</code>. <strong>Username</strong>: <code>root</code>. <strong>Password</strong>: <code>1617@M$$</code>. Markatu <strong>"Save password locally"</strong>.</li>
+<li><strong>"Test Connection..."</strong> → kontrolatzailea deskargatzeko eskatzen badu, <strong>"Download"</strong>. Emaitza "Connected" bada, <strong>"Finish"</strong>.</li>
+</ol>
+<h3 id="54-w10-tik-phpmyadmin-ekin">5.4. "w10"-tik phpMyAdmin-ekin</h3>
+<ol>
+<li>Piztu <code>w10</code>, ireki nabigatzailea.</li>
+<li>Joan <code>http://10.0.20.11:90/phpmyadmin</code>-era.</li>
+<li>Hasi saioa <code>root</code> / <code>1617@M$$</code>-ekin.</li>
+</ol>
+<h3 id="55-w10-tik-komando-lerroarekin-cmd">5.5. "w10"-tik komando-lerroarekin (CMD)</h3>
+<ol>
+<li>MySQL bezeroa deskargatuta ez badago, joan <code>dev.mysql.com/downloads/mysql/</code>-era → "Other Downloads" → "Windows (x86, 64-bit), ZIP Archive", deskargatu eta erauzi <code>C:\</code>-n.</li>
+<li>Ireki Fitxategi-esploratzailea eta egiaztatu <code>C:\</code>-n sortu den karpetaren izen zehatza (<code>mysql-</code> hasten da, deskargatutako bertsio-zenbakiaren atzetik).</li>
+<li>Ireki <strong>Komando-lerroa</strong>.</li>
+<li>Idatzi, 2. pausoko karpetaren izen errealarekin:</li>
+</ol>
+<pre><code>cd c:\mysql-&lt;bertsioa&gt;-winx64\bin</code></pre>
+<ol start="5">
+<li>Konektatu:</li>
+</ol>
+<pre><code>mysql -h 10.0.20.11 -u root -p</code></pre>
+<p>Pasahitza <code>1617@M$$</code>.</p>
+<h3 id="56-w10-tik-heidisql-ekin">5.6. "w10"-tik HeidiSQL-ekin</h3>
+<ol>
+<li>Instalatuta ez badago, deskargatu <code>heidisql.com/download.php</code>-tik (Installer 32/64 bit combined) eta instalatu.</li>
+<li>HeidiSQL-en sesio-leihoan:<ul><li><strong>Sarearen mota</strong>: <code>MariaDB or MySQL (TCP/IP)</code></li><li><strong>Ostalari-izena / IPa</strong>: <code>10.0.20.11</code></li><li><strong>Erabiltzailea</strong>: <code>root</code></li><li><strong>Pasahitza</strong>: <code>1617@M$$</code></li><li><strong>Ataka</strong>: <code>3306</code></li></ul></li>
+<li><strong>"Gorde"</strong>, gero <strong>"Ireki"</strong>.</li>
+</ol>
+<hr />
+<h2 id="lan-ordenaren-laburpena">Lan-ordenaren laburpena</h2>
+<ol>
+<li><code>LabBD</code> NAT Sarea — berrerabili jada existitzen bada, edo sortu eta hiru makinak konektatu.</li>
+<li><code>ws19</code> sortu eta instalatu (Windows Server 2019 Standard Evaluation, Desktop Experience-rekin), Guest Additions, IE ESC desaktibatu, Firefox instalatu.</li>
+<li><code>u20-DB3AS</code> eta <code>w10-DB3AS</code>: aurreko praktikako <code>u20</code>/<code>w10</code>-en klonazio osoa (MAC berrasieratuarekin), edo hutsetik sortu existitzen ez baziren.</li>
+<li><code>ws19</code>-n: Visual C++ Redistributable → MySQL 8 (Legacy Authentication, pasahitza <code>1617@M$$</code>) → autentifikazio-politika zabaldu eta <code>root</code>@<code>%</code> urruneko kontua sortu → AppServ (Apache+PHP+phpMyAdmin, MySQL gabe, 90/445 portuak) → phpMyAdmin lokala egiaztatu → HeidiSQL lokala.</li>
+<li><code>ws19</code>-n Windows Firewall desaktibatu.</li>
+<li><code>u20</code>-tik: phpMyAdmin, terminala, DBeaver.</li>
+<li><code>w10</code>-tik: phpMyAdmin, CMD, HeidiSQL.</li>
+</ol>
+<p>Ez ahaztu gertakari bakoitzean pantaila-argazkia hartzea eta <code>OFIMATIKA &gt; DB &gt; DB3as</code> karpetan gordetzea, <code>db3as_1</code>, <code>db3as_2</code> eta abar zenbakituta.</p>
+  </main>
+</div>
+
+<footer class="hb-foot">
+  <img src="logoak.png" alt="AENOR ER-1764/2001 eta IQNet ziurtagiriak · Harrobia Lanbide Heziketako Ikastola Integratua" width="867" height="97">
+  <p><strong>Harrobia Ikastola</strong> · Lanbide Heziketako Ikastola Integratua · Kantera plaza, 4 · Bilbo</p>
+</footer>
+
+<a href="#top" class="top-link" title="Gora itzuli" aria-label="Gora itzuli"><span class="hb-kubo"></span></a>
+
+</body>
+</html>
